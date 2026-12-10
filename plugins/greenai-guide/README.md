@@ -49,7 +49,8 @@ If you used version 1.1.0 or earlier, when the plugin was called `greenai`, remo
 3. Upload each skill you want; they are independent.
 
 Each zip holds the skill folder at its root. Claude.ai limits skill descriptions to 200 characters, so the zips use a
-shorter description than the plugin does; the instructions are the same.
+shorter description than the plugin does; the instructions are the same, and every page and book they cite is a link
+to Green AI Guide, so they work without the MCP server.
 
 ## Use the MCP server on its own
 

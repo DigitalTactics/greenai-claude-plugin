@@ -5,7 +5,12 @@ Each zip holds the skill folder at its root (<skill>/SKILL.md, <skill>/reference
 Claude.ai's upload help limits the description to 200 characters, while the Agent Skills specification allows
 1024, so when a description is longer the zip copy uses the skill's metadata.claude-ai-description instead.
 Claude Code-only skills (the review command) are not zipped.
+
+The zips go straight to Claude.ai, not through the plugin directory, so they carry the links the directory's content
+rules keep out of the plugin: every page or book title the skills cite in italics (sources.json) becomes a link, and
+the first mention of Green AI Guide links to the site. Claude.ai users without the MCP connector still get the links.
 """
+import json
 import re
 import sys
 import zipfile
@@ -17,6 +22,44 @@ ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 CLAUDE_CODE_ONLY = {"green-ai-review"}
 FIXED_TIME = (2026, 1, 1, 0, 0, 0)  # stable zips: same input, same bytes
+
+
+SOURCES = json.loads((ROOT / "sources.json").read_text(encoding="utf-8"))["sources"]
+STORES = "https://books2read.com/u/MG10A8"
+
+
+def add_links(text: str) -> str:
+    """Link each cited title (*Title*) to its page, outside code blocks; link the first 'Green AI Guide'."""
+    parts = re.split(r"(```.*?```)", text, flags=re.S)
+    first = [True]
+
+    def link(m):
+        title = m.group(1)
+        url = SOURCES.get(title)
+        if not url:
+            return m.group(0)
+        extra = f" (ebook from [all stores]({STORES}))" if title == "Green AI for Leaders" else ""
+        return f"[*{title}*]({url}){extra}"
+
+    def site(m):
+        if first[0]:
+            first[0] = False
+            return "[Green AI Guide](https://greenai.guide/)"
+        return m.group(0)
+
+    for i, part in enumerate(parts):
+        if part.startswith("```"):
+            continue
+        part = re.sub(r"(?<![\[*])\*([^*\n]+?)\*(?!\*)", link, part)
+        if i == 0 or first[0]:
+            body = re.split(r"(^---\n.*?\n---\n)", part, maxsplit=1, flags=re.S)
+            if len(body) == 3:
+                body[2] = re.sub(r"(?<!\[)Green AI Guide(?! MCP)", site, body[2], count=1)
+                part = "".join(body)
+            else:
+                part = re.sub(r"(?<!\[)Green AI Guide(?! MCP)", site, part, count=1)
+        parts[i] = part
+    return "".join(parts)
 
 
 def skill_md_for_upload(text: str) -> str:
@@ -44,6 +87,8 @@ def main() -> int:
                 data = f.read_text(encoding="utf-8")
                 if f.name == "SKILL.md":
                     data = skill_md_for_upload(data)
+                if f.suffix == ".md":
+                    data = add_links(data)
                 info = zipfile.ZipInfo(arc, FIXED_TIME)
                 info.compress_type = zipfile.ZIP_DEFLATED
                 z.writestr(info, data)

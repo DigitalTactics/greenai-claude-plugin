@@ -2,6 +2,11 @@
 
 All notable changes to this plugin are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.3.4 (2026-12-11)
+
+- The Claude.ai skill zips link every page and book the skills cite (and Green AI Guide itself), so they work without
+  the MCP server. The plugin's own text is unchanged.
+
 ## 1.3.3 (2026-12-11)
 
 - The licence text is kept at the repository root only; the plugin's README states the licences and links to it. No
