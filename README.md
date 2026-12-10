@@ -174,7 +174,7 @@ plugin directory option pointing at `plugins/greenai-guide`.
 ## Licence
 
 The plugin manifest is under the MIT License; the text, including the skills, is under CC BY 4.0, as Green AI
-Guide's text is. The skills are general information, not legal, financial or engineering advice.
+Guide's text is. The full licence text is in the [plugin's repository](https://github.com/DigitalTactics/greenai-claude-plugin). The skills are general information, not legal, financial or engineering advice.
 
 Questions and corrections: hello@greenai.guide or an issue on the
 [plugin's repository](https://github.com/DigitalTactics/greenai-claude-plugin/issues).

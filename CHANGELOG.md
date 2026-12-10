@@ -2,6 +2,11 @@
 
 All notable changes to this plugin are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.3.3 (2026-12-11)
+
+- The licence text is kept at the repository root only; the plugin's README states the licences and links to it. No
+  change to the skills.
+
 ## 1.3.2 (2026-12-10)
 
 Last changes for the plugin directory's content rules.

@@ -9,7 +9,7 @@
     {
       "name": "greenai-guide",
       "source": "./plugins/greenai-guide",
-      "version": "1.3.2",
+      "version": "1.3.3",
       "description": "Green AI practice from Green AI Guide: right-size AI, write energy-efficient AI code, measure and report AI energy honestly, buy AI with green criteria, and review a project's AI use.",
       "category": "development",
       "tags": [

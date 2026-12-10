@@ -5,7 +5,7 @@ Spec (agentskills.io/specification): name 1-64 chars of a-z 0-9 and single hyphe
 description 1-1024 chars; only spec keys in portable skills; SKILL.md under 500 lines; references one level deep.
 House style: no em or en dashes, no hype words, UK spellings, no attribution lines, never mention the sandpit.
 Directory rules (Anthropic's plugin directory, unverified organisations): the submitted folder plugins/greenai-guide
-holds only the manifest and icon, Markdown skills, README.md and LICENSE; allowed-tools only Read, Grep, Glob, LS;
+holds only the manifest and icon, Markdown skills, README.md (licence text at the repository root); allowed-tools only Read, Grep, Glob, LS;
 non-image files under 500 KiB in all; no download-and-execute shell patterns anywhere.
 """
 import re
@@ -17,7 +17,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 PLUGIN = ROOT / "plugins" / "greenai-guide"
 SAFE_TOOLS = {"Read", "Grep", "Glob", "LS"}
-FIXED_FILES = {".claude-plugin/plugin.json", ".claude-plugin/icon.png", "README.md", "LICENSE"}
+FIXED_FILES = {".claude-plugin/plugin.json", ".claude-plugin/icon.png", "README.md"}
 PIPE_TO_SHELL = re.compile(r"(curl|wget)\b[^\n|]*\|\s*(sudo\s+)?(ba|z)?sh\b|iex\s*\(|invoke-expression", re.I)
 SPEC_KEYS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
 CLAUDE_CODE_KEYS = {"argument-hint", "disable-model-invocation", "user-invocable", "when_to_use"}
