@@ -1,6 +1,6 @@
 # Evaluating supplier answers
 
-How to mark responses and test green claims. Based on the greenai.guide
+How to mark responses and test green claims. Based on the Green AI Guide
 *AI procurement criteria builder* and the how-to pages linked below.
 
 ## Contents
@@ -40,7 +40,7 @@ Prefer figures produced by a published method, with a stated boundary, that a th
 - Company-wide totals, net zero pledges, offset purchases and awards: context only, not evidence about the service.
 
 Most providers' own figures are self-reported and unverified; do not treat them as independent
-(greenai.guide: *How do I know if an AI tool is green?*).
+(Green AI Guide: *How do I know if an AI tool is green?*).
 
 ## Checks to run on any figure
 
@@ -51,16 +51,16 @@ Most providers' own figures are self-reported and unverified; do not treat them 
 - **Which carbon basis?** Location-based (the grid where the electricity was used) and market-based (after contracts
   and certificates) can differ greatly; ask for both. The SCI specification uses location-based figures and does not let
   certificates, power purchase agreements or offsets reduce the score
-  (greenai.guide: *How do I check whether my AI runs on renewable energy?*).
+  (Green AI Guide: *How do I check whether my AI runs on renewable energy?*).
 - **Which sites and period?** Site-level, annual, measured figures beat fleet averages, design values or best quarters.
 - **Compared with what?** Watch for cherry-picked baselines, and for efficiency gains presented as reductions: a lower
   figure per query says nothing about total use, which may still be rising
-  (greenai.guide: *How do I spot greenwashing in AI marketing?*).
+  (Green AI Guide: *How do I spot greenwashing in AI marketing?*).
 
 Different boundaries explain much of the spread in published figures. For example, Google reports a median Gemini text
 prompt at 0.24 Wh and explains what it counted, while Mistral AI's life-cycle assessment also counts hardware
-manufacture and water (greenai.guide: *How do I ask an AI company for its energy figures?*); neither is wrong, but they are not like for like
-(greenai.guide: *How do I know if an AI tool is green?*). Do not compare suppliers' figures until
+manufacture and water (Green AI Guide: *How do I ask an AI company for its energy figures?*); neither is wrong, but they are not like for like
+(Green AI Guide: *How do I know if an AI tool is green?*). Do not compare suppliers' figures until
 the boundaries match.
 
 ## Red flags by theme
@@ -76,7 +76,7 @@ the boundaries match.
 
 - "100% renewable" usually means certificates or contracts matched to annual totals, which do not change what the local
   grid supplies at a given hour. Ask whether supply is matched hourly, local to the grid and additional
-  (greenai.guide: *How do I check whether my AI runs on renewable energy?*).
+  (Green AI Guide: *How do I check whether my AI runs on renewable energy?*).
 - "Carbon neutral" usually relies on offsets. Offsets and certificates are not energy figures.
 - One company-wide claim assumed to apply to the region the buyer's work runs in.
 
@@ -85,9 +85,9 @@ the boundaries match.
 - Design PUE or best-site PUE presented as typical; a partial PUE for one hall presented as the site's; a fleet average
   presented as a site figure (*AI procurement criteria builder*).
 - PUE below 1.0: PUE cannot go below 1.0. If a host counts reused heat, ask for heat reuse separately (ERE or ERF)
-  (greenai.guide: *Green AI hosting and data centres*).
+  (Green AI Guide: *Green AI hosting and data centres*).
 - For context, the Uptime Institute's 2026 survey put the average at 1.52, so a site well below the industry norm is
-  worth asking about (greenai.guide: *How do I choose a sustainable data centre or host for AI?*).
+  worth asking about (Green AI Guide: *How do I choose a sustainable data centre or host for AI?*).
   PUE also says nothing about whether servers do useful work.
 - No water figures for sites in dry regions; "water positive" claims with no site figures.
 

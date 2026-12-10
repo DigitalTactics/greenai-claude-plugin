@@ -33,7 +33,7 @@ as quality and good engineering, not as virtue.
 | An efficiency percentage with no baseline, workload or method | The same figure with baseline, workload, method and date |
 | "Uses less energy" (per request) while use grows | Per-unit figure and total, side by side |
 
-Patterns adapted from greenai.guide's *Honest green claims about AI*. Treat "X times more
+Patterns adapted from Green AI Guide's *Honest green claims about AI*. Treat "X times more
 efficient" with suspicion: it usually means the old version was very wasteful or the claim is spin, so show the
 baseline. Using AI for a climate goal does not make the AI itself low-impact.
 
@@ -42,7 +42,7 @@ baseline. Using AI for a climate goal does not make the AI itself low-impact.
 An efficiency gain is not a reduction if total use grows faster. Google reports a 33-fold fall in energy per median
 Gemini text prompt over a year to May 2025, while the International Energy Agency's 2026 update projects data-centre
 electricity use roughly doubling, from about 485 TWh in 2025 to about 950 TWh by 2030; both can be true at once
-(greenai.guide: *Honest green claims about AI*).
+(Green AI Guide: *Honest green claims about AI*).
 
 So report totals beside per-unit figures, never present a per-request saving as an absolute reduction, and say
 whether freed capacity was retired or filled with more work.
@@ -56,36 +56,36 @@ claims.
   clear and unambiguous; no omitted or hidden important information; fair and meaningful comparisons; full life
   cycle considered; substantiated. Since April 2025 the CMA can decide itself whether consumer law was broken and
   fine up to 10% of global turnover (or £300,000 if higher)
-  (greenai.guide: *Honest green claims about AI*).
+  (Green AI Guide: *Honest green claims about AI*).
 - **EU:** Directive (EU) 2024/825 applies through national law from 27 September 2026, to consumer marketing. It
   bans generic environmental claims unless the trader can show recognised excellent environmental performance,
   claims of a neutral, reduced or positive climate impact based on offsetting, and sustainability labels not based
   on a certification scheme or set up by public authorities
-  (greenai.guide: *Honest green claims about AI*).
+  (Green AI Guide: *Honest green claims about AI*).
 - **EU Green Claims Directive:** the proposal is not going ahead; the Commission's 2027 work programme lists it for
-  withdrawal (greenai.guide: *Honest green claims about AI*).
+  withdrawal (Green AI Guide: *Honest green claims about AI*).
 - **US:** the Federal Trade Commission's Green Guides (16 CFR Part 260, last revised in 2012) set out how claims
   should be qualified and substantiated; a review opened in December 2022, so check whether revised guides exist
-  before relying on the old text (greenai.guide: *Honest green claims about AI*).
+  before relying on the old text (Green AI Guide: *Honest green claims about AI*).
 
 Other markets have their own rules; specific, substantiated, complete claims are the common principle.
 
 ## Checking someone else's claim: six questions
 
 Apply these to any figure, alarming or reassuring
-(greenai.guide: *How do I check a claim about AI's energy use?*):
+(Green AI Guide: *How do I check a claim about AI's energy use?*):
 
 - **Per what?** Prompt, image, user, year? A large annual total can mean a small amount per use, and the reverse.
 - **Who says so?** Company's own figure, independent estimate, or a news story repeating either?
 - **What is included?** Chips only, the whole data centre, hardware manufacture?
 - **How old is it?** Epoch AI's estimate of about 0.3 Wh for a typical ChatGPT query is about ten times lower than
-  an older, widely quoted 3 Wh (greenai.guide: *How do I check a claim about AI's energy use?*).
+  an older, widely quoted 3 Wh (Green AI Guide: *How do I check a claim about AI's energy use?*).
 - **Compared with what?** "Ten times a web search" means little without the search figure and its date.
 - **Efficiency or total?** Cheaper per use can still mean more in total.
 
 Boundaries differ widely: Mistral AI's life-cycle assessment put a 400-token response at 1.14 g CO₂e and 45 mL of
 water, which is not directly comparable with a chips-only figure
-(greenai.guide: *How do I check a claim about AI's energy use?*). A short question and an image
+(Green AI Guide: *How do I check a claim about AI's energy use?*). A short question and an image
 or video differ by orders of magnitude. Uncertain is not the same as meaningless: look for a range.
 
 ## Greenwashing warning signs

@@ -1,6 +1,6 @@
 # Contract clauses and the rules behind them
 
-Clause wording from the greenai.guide *AI procurement criteria builder*,
+Clause wording from the Green AI Guide *AI procurement criteria builder*,
 lightly shortened where noted. "Supplier" and "Buyer" are placeholders; replace "[unit]" with the functional unit.
 These are a starting point, not legal advice: the buyer's legal or procurement team must adapt them to the contract
 and the law that applies.
@@ -115,7 +115,7 @@ Why: reuse keeps the embodied carbon of hardware working for longer. Red flag: s
 ## Laws and standards the criteria point to
 
 Mention these only where they apply to the buyer, and check the current text: rules change. All points below are as
-stated on the builder page (greenai.guide: *AI procurement criteria builder*).
+stated on the builder page (Green AI Guide: *AI procurement criteria builder*).
 
 - **EU AI Act.** Since 2 August 2025, providers of general-purpose AI models must keep technical documentation that
   includes the model's known or estimated energy consumption (Article 53 and Annex XI). It goes to the AI Office and
@@ -127,7 +127,7 @@ stated on the builder page (greenai.guide: *AI procurement criteria builder*).
   (*AI procurement criteria builder*).
 - **EU sustainability reporting (CSRD and ESRS E1).** Companies in scope report energy and Scope 1, 2 and 3 emissions,
   with Scope 2 both location-based and market-based, so they need figures from suppliers: switch on detailed reporting.
-  Check the current scope thresholds on the builder page (greenai.guide: *AI procurement criteria builder*).
+  Check the current scope thresholds on the builder page (Green AI Guide: *AI procurement criteria builder*).
 - **UK public contracts (Procurement Act 2023).** For public contracts above £5 million, a contracting authority must
   set, publish and assess at least three KPIs (sections 52 and 71), with exceptions; a green AI KPI such as energy or
   emissions per unit of service can be one of them (*AI procurement criteria builder*).
@@ -141,7 +141,7 @@ stated on the builder page (greenai.guide: *AI procurement criteria builder*).
   cloud services are a useful companion for hosting contracts.
 - **Green claims to consumers (EU).** Directive (EU) 2024/825 bans generic environmental claims to consumers unless the
   trader can show recognised excellent environmental performance
-  (greenai.guide: *How do I spot greenwashing in AI marketing?*).
+  (Green AI Guide: *How do I spot greenwashing in AI marketing?*).
 
 ## Short-form clauses for a light contract
 

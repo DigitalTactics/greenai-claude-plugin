@@ -1,6 +1,6 @@
 # Energy tests in CI
 
-From greenai.guide's *How to add energy-efficiency testing to CI/CD*.
+From Green AI Guide's *How to add energy-efficiency testing to CI/CD*.
 Read this when adding token budgets, energy budgets or regression gates to a pipeline, or reviewing one. A CI energy
 test answers a narrow question: did this change make a fixed workload use more or less than the code it replaces?
 It does not give a production footprint.
@@ -97,7 +97,7 @@ def compare(base, head, warn_pct, fail_pct, alpha, budget=None):
 
 Run base and head interleaved in the same job, collect tokens, calls, CPU time (differences in the child-process
 resource usage), wall time and, where readable, RAPL package energy and the NVML energy counter, then compare each metric.
-Handle RAPL counter wrap. The greenai.guide page has a complete illustrative gate script and CI job.
+Handle RAPL counter wrap. The Green AI Guide page has a complete illustrative gate script and CI job.
 
 ## CI job security
 

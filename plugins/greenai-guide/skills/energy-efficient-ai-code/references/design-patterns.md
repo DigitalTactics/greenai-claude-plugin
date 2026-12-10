@@ -1,6 +1,6 @@
 # Green AI design patterns: catalogue summary
 
-Summary of the eighteen patterns in greenai.guide's
+Summary of the eighteen patterns in Green AI Guide's
 *A catalogue of green AI design patterns*. Use it when designing
 or refactoring an AI feature, or when a review finding needs a named fix. Sketches are illustrations to adapt, not
 tested library code. Every pattern is measured per successful task, including retries, escalations and cache

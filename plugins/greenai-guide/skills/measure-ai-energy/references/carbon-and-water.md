@@ -30,7 +30,7 @@ changes with the work.
   Certificates and green tariffs do not change the physical grid at a given hour.
 - **Market-based** reflects contracts, certificates and PPAs. The GHG Protocol's Scope 2 guidance asks for both a
   location-based and a market-based figure for purchased electricity
-  (greenai.guide: *How do I report AI emissions in our sustainability report?*).
+  (Green AI Guide: *How do I report AI emissions in our sustainability report?*).
 - Never report only market-based figures: they can make AI look carbon-free. Offsets are reported separately and
   never netted off silently.
 
@@ -38,8 +38,8 @@ changes with the work.
 
 | Source | Coverage | Offers |
 |---|---|---|
-| Carbon Intensity API (National Energy System Operator) | Great Britain, 14 regions | Estimates and forecasts more than 96 hours ahead (greenai.guide: *How do I find the carbon intensity of my electricity grid?*) |
-| Electricity Maps | More than 350 zones worldwide | Real-time, forecast and historical data (greenai.guide: *How do I find the carbon intensity of my electricity grid?*) |
+| Carbon Intensity API (National Energy System Operator) | Great Britain, 14 regions | Estimates and forecasts more than 96 hours ahead (Green AI Guide: *How do I find the carbon intensity of my electricity grid?*) |
+| Electricity Maps | More than 350 zones worldwide | Real-time, forecast and historical data (Green AI Guide: *How do I find the carbon intensity of my electricity grid?*) |
 | Google Cloud region data | Google Cloud regions | Grid carbon intensity and carbon-free energy share per region |
 | Cloud providers' carbon dashboards | Your account | Monthly estimates |
 
@@ -48,7 +48,7 @@ The Green Software Foundation's guidance on the I term prefers the most frequent
 ## The SCI score
 
 The Software Carbon Intensity specification, published as ISO/IEC 21031:2024, defines
-SCI = ((E × I) + M) per R (greenai.guide: *How do I calculate a Software Carbon Intensity score for an AI feature?*).
+SCI = ((E × I) + M) per R (Green AI Guide: *How do I calculate a Software Carbon Intensity score for an AI feature?*).
 
 | Term | Meaning | Where to get it for AI |
 |---|---|---|
@@ -69,7 +69,7 @@ compare scores with different boundaries or units. SCI is a rate, so report the 
 
 - **PUE** (power usage effectiveness) is total facility energy divided by IT equipment energy; 1.0 would mean
   every kilowatt-hour reaches the computers. The Uptime Institute's 2026 global survey put the average at 1.52
-  (greenai.guide: *How do I make sense of PUE and WUE figures?*).
+  (Green AI Guide: *How do I make sense of PUE and WUE figures?*).
 - **WUE** (water usage effectiveness) is on-site water in litres divided by IT energy in kilowatt-hours; it usually
   excludes water used by the power stations.
 - Read them together: evaporative cooling uses water but can save electricity; air or closed-loop cooling can do
@@ -78,7 +78,7 @@ compare scores with different boundaries or units. SCI is a rate, so report the 
 - Low PUE is not green on its own: a site on a high-carbon grid can still have a large footprint, and PUE says
   nothing about oversized models or idle GPUs inside.
 - In the EU, operators of data centres with at least 500 kW of IT power demand must report energy and water use
-  under Delegated Regulation 2024/1364 (greenai.guide: *How do I make sense of PUE and WUE figures?*).
+  under Delegated Regulation 2024/1364 (Green AI Guide: *How do I make sense of PUE and WUE figures?*).
 
 To apply PUE in an estimate, multiply IT energy by the site's PUE only if the overhead is in your boundary and not
 already included in the source figure.
@@ -93,7 +93,7 @@ Estimate water from energy, then say where it was used:
 
 Published per-prompt figures differ mostly because they count different things: Google reports 0.26 mL for a
 median Gemini text prompt, while Mistral AI's life-cycle assessment, counting more stages, gives 45 mL for a
-400-token response (greenai.guide: *How do I estimate the water footprint of AI?*). Do not
+400-token response (Green AI Guide: *How do I estimate the water footprint of AI?*). Do not
 compare them directly.
 
 Separate withdrawal (taken and returned) from consumption (evaporated), name the location and note water stress,
@@ -103,7 +103,7 @@ and give a range.
 
 Embodied carbon is the emissions from making, shipping and disposing of hardware. Its share grows as grids get
 cleaner: Wu and colleagues at Meta reported in 2022 that it was roughly 30% of the footprint of Meta's large-scale
-machine learning (greenai.guide: *How do I account for the embodied carbon of AI hardware?*).
+machine learning (Green AI Guide: *How do I account for the embodied carbon of AI hardware?*).
 
 Allocate it as the SCI M term:
 
@@ -112,6 +112,6 @@ Allocate it as the SCI M term:
 - Multiply by the time your work reserved it and the share of the machine used.
 
 For cloud, ask whether the provider's carbon reporting includes manufacturing (Scope 3) and how it is allocated
-(greenai.guide: *How do I account for the embodied carbon of AI hardware?*). State the assumed
+(Green AI Guide: *How do I account for the embodied carbon of AI hardware?*). State the assumed
 lifetime; replacing kit early raises the yearly share, and buying new hardware for a small efficiency gain can
 cost more than it saves.

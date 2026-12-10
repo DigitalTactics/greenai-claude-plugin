@@ -44,7 +44,7 @@ Fewer bits per weight means less memory, often fewer or smaller GPUs, and often 
 A small draft model from the same family proposes several tokens; the large model checks them in one pass and keeps
 those it agrees with. Output is the same as the large model alone. Leviathan, Kalman and Matias showed a 2 to 3
 times speed-up on T5-XXL with identical outputs
-(greenai.guide: *How do I speed up a large model with speculative decoding?*).
+(Green AI Guide: *How do I speed up a large model with speculative decoding?*).
 
 - Faster is not automatically greener: two models now run, and the large one does extra checking. The saving
   depends on acceptance rate, batch size and hardware. Measure energy per request directly.
@@ -58,7 +58,7 @@ applies.
 ## Idle GPUs and notebooks
 
 An idle GPU still draws power and ties up hardware that took energy to make
-(greenai.guide: *How do I stop GPUs and notebooks sitting idle?*).
+(Green AI Guide: *How do I stop GPUs and notebooks sitting idle?*).
 
 - Make on-demand the default: pipelines and training jobs start resources when triggered and release them when done.
 - Auto-shutdown on notebooks and dev GPUs after a set idle period; they are the most commonly forgotten users.

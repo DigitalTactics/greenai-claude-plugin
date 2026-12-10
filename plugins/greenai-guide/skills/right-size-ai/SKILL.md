@@ -12,12 +12,12 @@ engineering: smaller and simpler is usually faster, cheaper, more predictable an
 
 ## Rules for figures
 
-- Never invent, round or combine figures. Quote numbers exactly as the greenai.guide page or the primary source
+- Never invent, round or combine figures. Quote numbers exactly as the Green AI Guide page or the primary source
   states them, with the same qualifier ("up to", "about", "in some tests").
 - Cite the source next to every figure. Give ranges with their assumptions (model, input length, hardware, study).
-- If the greenai.guide MCP tools are available (`answer_how_do_i`, `search_guides`), call one to read the current
+- If the Green AI Guide MCP tools are available (`answer_how_do_i`, `search_guides`), call one to read the current
   page text before quoting a figure. Otherwise cite the page by title and quote only what this skill states.
-- To give the reader a link to a greenai.guide page, look the page up with the greenai.guide MCP tools
+- To give the reader a link to a Green AI Guide page, look the page up with the Green AI Guide MCP tools
   (`search_guides` or `answer_how_do_i`, argument `query`), which return a link for each page, and cite that link.
   Never write a link from memory or invent one. Without the tools, cite the page by its title.
 - When the user's own measurements exist, prefer them over any published figure.
@@ -56,13 +56,13 @@ Stop at the first rung that meets the bar:
 
 Why the order matters: Luccioni, Jernite and Strubell found multi-purpose generative models orders of magnitude more
 expensive to run than task-specific systems for the same tasks
-(greenai.guide: *Choose the right model for the job*). UNESCO and UCL report that small
+(Green AI Guide: *Choose the right model for the job*). UNESCO and UCL report that small
 task-specific models can cut energy use by up to 90%
-(greenai.guide: *Choose the right model for the job*).
+(Green AI Guide: *Choose the right model for the job*).
 
 AI is not free even when it saves time: a 2025 study of programming tasks found AI-assisted coding averaged about
 33 times the carbon footprint of the manual approach in the cases tested
-(greenai.guide: *How do I decide whether I need AI for a task at all?*). Use it where it clearly pays back.
+(Green AI Guide: *How do I decide whether I need AI for a task at all?*). Use it where it clearly pays back.
 
 ## Is it good enough?
 
@@ -72,7 +72,7 @@ Decide now if you can; test if you cannot; keep checking either way.
   the same prompt, compared side by side.
 - **Fair test when unsure:** 20 to 50 real tasks in the real mix, a pass mark written before looking at answers,
   blind marking or an automatic check, and a record of passes, retries, time and tokens
-  (greenai.guide: *How do I tell if a small AI model is good enough?*).
+  (Green AI Guide: *How do I tell if a small AI model is good enough?*).
 - **Decide:** passes the bar, use it; fails one recognisable type, route that type up; fails unpredictably, use the
   larger model and re-test later.
 - Public benchmarks and energy ratings (such as Hugging Face's AI Energy Score) make a shortlist, not a decision.
@@ -123,16 +123,16 @@ Use these sparingly and only where they change the choice.
 
 - **Input length:** Epoch AI estimates that a typical query of about 0.3 Wh rises to about 2.5 Wh with a
   10,000-token input and almost 40 Wh with a 100,000-token input
-  (greenai.guide: *How do I stop my chatbot resending the whole conversation?*).
+  (Green AI Guide: *How do I stop my chatbot resending the whole conversation?*).
 - **Output length:** UNESCO and University College London found that shorter prompts and responses could cut energy use by more than half
-  (greenai.guide: *How do I limit how much an LLM writes?*).
+  (Green AI Guide: *How do I limit how much an LLM writes?*).
 - **Reasoning:** Hugging Face's AI Energy Score team found reasoning models used, on average, 30 times more energy,
   in tests of open models on standard tasks
-  (greenai.guide: *How do I know when to use an AI "thinking" or reasoning mode?*).
+  (Green AI Guide: *How do I know when to use an AI "thinking" or reasoning mode?*).
 - **Agents:** Anthropic reported its agents typically used about four times the tokens of a chat, and multi-agent
-  systems about fifteen times (greenai.guide: *How do I stop AI agents wasting tokens?*).
+  systems about fifteen times (Green AI Guide: *How do I stop AI agents wasting tokens?*).
 - **Images:** a mean of 2.9 kWh per 1,000 images, against 0.002 kWh per 1,000 text classifications, in a 2024 study
-  (greenai.guide: *Use AI efficiently: everyday habits*).
+  (Green AI Guide: *Use AI efficiently: everyday habits*).
 
 ## Device or cloud?
 
@@ -140,7 +140,7 @@ Small and frequent suits the device; big and occasional suits the cloud. Favour 
 frequent use, private data and offline needs; favour the cloud for large models, occasional heavy tasks and work
 that can be batched. The evidence is mixed: one study found energy savings of over 90% on a recent phone, but its
 cloud baseline was not a fully optimised production service
-(greenai.guide: *How do I decide between running AI on my device or in the cloud?*). Count battery, hardware age
+(Green AI Guide: *How do I decide between running AI on my device or in the cloud?*). Count battery, hardware age
 and the network; measure for the user's own case where possible.
 
 ## Rebound check
@@ -152,7 +152,7 @@ Efficiency becomes a saving only when someone decides what happens to the capaci
 - if savings are reinvested in new uses, make that a decision, not a drift;
 - ask whether each new use is needed at all.
 
-Never present a per-task efficiency gain as a cut in total emissions. See greenai.guide's *How do I stop AI efficiency
+Never present a per-task efficiency gain as a cut in total emissions. See Green AI Guide's *How do I stop AI efficiency
 gains being cancelled out by more use?* and the rebound effect in its *Green AI glossary*.
 
 ## Output
@@ -165,7 +165,7 @@ When recommending, give:
 - what to measure (per successful task) and when to review;
 - any figure quoted, with its link and assumptions.
 
-## Further reading on greenai.guide
+## Further reading on Green AI Guide
 
 - *Choose the right model for the job*
 - *Use AI efficiently: everyday habits*
