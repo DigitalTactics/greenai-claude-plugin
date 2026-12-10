@@ -37,6 +37,8 @@ def main() -> int:
         for u in URL.findall(f.read_text(encoding="utf-8")):
             u = u.rstrip(".,;:")
             if u not in IGNORE and "github.com/DigitalTactics/greenai-claude-plugin" not in u:
+                if u.startswith("https://claude.ai/"):   # behind a sign-in and bot check: refuses scripts with 403
+                    continue
                 urls.add(u.split("#")[0])
     with ThreadPoolExecutor(8) as ex:
         results = dict(zip(sorted(urls), ex.map(status, sorted(urls))))
