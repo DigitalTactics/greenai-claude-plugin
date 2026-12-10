@@ -36,14 +36,14 @@ None of this proves a CPU will win for a given service; it tells you when the te
 
 Hold everything constant except the hardware, and compare at matched quality and latency.
 
-- Fix the model and version; record precision or quantisation on each platform. A low-bit CPU build against a
-  half-precision GPU build is two models: say so and check quality on both.
+- Fix the model and version; record precision or quantisation on each platform. A low-bit CPU version against a
+  half-precision GPU version is two models: say so and check quality on both.
 - Fix the prompts: a few hundred real, anonymised requests with their natural spread of input lengths, under
   version control.
 - Fix generation parameters: max output tokens, temperature zero, stop sequences, seed.
 - Check quality on every response (expected label, regular expression, schema). Count only passing answers. A
   fast wrong answer is not a saving.
-- Use the same serving interface on both sides (an OpenAI-compatible endpoint, for example llama.cpp's server or
+- Use the same serving interface on both sides (an OpenAI-compatible interface, for example the llama-cpp server or
   vLLM), so the client is identical.
 - Set a latency target (for example a high-percentile response time) and discard configurations that miss it.
 

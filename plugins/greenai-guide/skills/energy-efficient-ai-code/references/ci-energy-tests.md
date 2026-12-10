@@ -12,7 +12,7 @@ It does not give a production footprint.
 - Dealing with noise
 - Budgets and gates
 - A sketch: benchmark, budget file, comparison
-- Workflow and security
+- CI job security
 - What CI cannot tell you
 
 ## What to measure
@@ -21,28 +21,28 @@ Stable, cheap signals first:
 
 | Signal | Tells you | Works on | Stability |
 |---|---|---|---|
-| Tokens in and out, model calls per task | Work asked of the model | Any runner | Deterministic for a fixed prompt |
-| CPU time (user plus system, children) | Compute used by your process | Any runner | Good on a quiet machine |
-| Wall time | End-to-end latency | Any runner | Noisy on shared machines |
+| Tokens in and out, model calls per task | Work asked of the model | Any CI machine | Deterministic for a fixed prompt |
+| CPU time (user plus system, children) | Compute used by your process | Any CI machine | Good on a quiet machine |
+| Wall time | End-to-end latency | Any CI machine | Noisy on shared machines |
 | CPU package energy (RAPL) | Joules used by the processor package | Bare-metal Linux you control | Good, but whole-socket |
 | GPU energy (NVML energy counter) | Joules used by the GPU board | NVIDIA GPUs you control | Good on long runs |
 
 - **Tokens per task are the primary signal for AI features.** Input tokens are deterministic, so a change in count
   is a change in your code. Output tokens and call counts vary when the model samples: measure them on a fixed
   evaluation set and compare medians. Count calls as well as tokens, because loops and retries hide in totals.
-- **Counting endpoints keep it cheap.** Calling a live model on every pull request costs energy and money: keep the
-  set small, or count input tokens with the provider's counting endpoint and run full calls on a schedule.
+- **Token counting keeps it cheap.** Calling a live model on every pull request costs energy and money: keep the
+  set small, or count input tokens with the provider's token-counting call and run full calls on a schedule.
 - **CPU time is not energy.** It misses GPU work, memory, I/O and clock changes. Never report it as energy.
 - **Tools:** CodeCarbon reads RAPL and NVML and estimates RAM; it samples on an interval, so it suits benchmarks
   lasting minutes. Scaphandre attributes RAPL power to processes but does not work on public cloud instances. Eco CI
-  estimates energy from CPU utilisation on hosted runners; call its output an estimate.
+  estimates energy from CPU utilisation on hosted CI machines; call its output an estimate.
 
 ## Where to run it
 
-Token and CPU-time checks run anywhere. Gating hardware-energy tests need a dedicated runner you control: hosted CI
-runners are virtual machines, and hardware counters are generally not exposed inside cloud VMs.
+Token and CPU-time checks run anywhere. Gating hardware-energy tests need a dedicated CI machine you control: hosted CI
+machines are virtual machines, and hardware counters are generally not exposed inside cloud VMs.
 
-A good energy runner is bare metal (RAPL readable; NVML-capable GPU if GPU work is tested), quiet (one job at a
+A good machine for energy tests is bare metal (RAPL readable; NVML-capable GPU if GPU work is tested), quiet (one job at a
 time, background services off), stable (fixed CPU frequency governor, turbo off where possible, recorded with
 results) and unchanged between compared runs (same kernel, drivers, firmware; re-baseline after upgrades). Do not
 loosen RAPL permissions on shared or multi-tenant machines.
@@ -60,7 +60,7 @@ loosen RAPL permissions on shared or multi-tenant machines.
 ## Budgets and gates
 
 - **Absolute budgets** for things you can cap: a maximum token count and call count per representative AI task, set
-  with headroom above today's median. A breach fails the build.
+  with headroom above today's median. A breach fails the check.
 - **Relative tolerances** for things you can only compare (energy, CPU time): warn above a small increase, fail above
   a larger one only when the statistical test agrees. Set the bands from the spread you measure when nothing has
   changed; the page's example percentages are starting points, not standards.
@@ -77,15 +77,14 @@ A benchmark command runs one representative task and prints its token usage as a
 placeholders for your code):
 
 ```python
-# bench/summarise_ticket.py
-import json
-from myapp.support import summarise_ticket
+from json import dumps
+from myapp_support import summarise_ticket
 
-with open("bench/fixtures/ticket.txt") as f:
-    result = summarise_ticket(f.read())
-usage = result.usage                      # as reported by your model client
-print(json.dumps({"tokens": usage.input_tokens + usage.output_tokens,
-                  "calls": result.model_calls}))
+with open(TICKET_FIXTURE) as f:
+    result = summarise_ticket("".join(f))
+usage = result["usage"]                   # as reported by your model client
+print(dumps({"tokens": usage["input_tokens"] + usage["output_tokens"],
+             "calls": result["model_calls"]}))
 ```
 
 A budget file lives on the target branch:
@@ -97,23 +96,22 @@ A budget file lives on the target branch:
   "fail_pct": "FAIL_PCT",
   "alpha": "ALPHA",
   "benchmarks": {
-    "summarise-ticket": {"cmd": ["python", "-m", "bench.summarise_ticket"], "max_tokens": "TOKEN_BUDGET"}
+    "summarise-ticket": {"cmd": "BENCHMARK_COMMAND", "max_tokens": "TOKEN_BUDGET"}
   }
 }
 ```
 
-(Replace the placeholder strings with numbers tuned to your runner's measured noise.)
+(Replace the placeholder strings with numbers tuned to your CI machine's measured noise.)
 
 The comparison at the heart of the gate script:
 
 ```python
 from statistics import median
-from scipy.stats import mannwhitneyu
 
 def compare(base, head, warn_pct, fail_pct, alpha, budget=None):
     base_median, head_median = median(base), median(head)
     ratio = head_median / base_median if base_median else float("inf")
-    p_value = mannwhitneyu(head, base, alternative="greater").pvalue   # is head larger?
+    p_value = one_sided_mann_whitney(head, base)   # SciPy's Mann-Whitney U test: is head larger?
     if budget is not None and head_median > budget:
         return "fail"
     if ratio > 1 + fail_pct / 100 and p_value < alpha:
@@ -123,15 +121,15 @@ def compare(base, head, warn_pct, fail_pct, alpha, budget=None):
     return "ok"
 ```
 
-Run base and head interleaved in the same job, collect tokens, calls, CPU time (`resource.getrusage(RUSAGE_CHILDREN)`
-deltas), wall time and, where readable, RAPL package energy and the NVML energy counter, then compare each metric.
-Handle RAPL counter wrap. The Green AI Guide page has a complete illustrative gate script and GitHub Actions workflow.
+Run base and head interleaved in the same job, collect tokens, calls, CPU time (differences in the child-process
+resource usage), wall time and, where readable, RAPL package energy and the NVML energy counter, then compare each metric.
+Handle RAPL counter wrap. The Green AI Guide page has a complete illustrative gate script and CI job.
 
-## Workflow and security
+## CI job security
 
-- Self-hosted runners should almost never run untrusted code: skip pull requests from forks
-  (`if: github.event.pull_request.head.repo.full_name == github.repository`), prefer ephemeral runners, or on public
-  projects run energy tests after merge or on a schedule.
+- Self-hosted CI machines should almost never run untrusted code: skip pull requests from forks (where the head
+  repository is not the base repository), prefer short-lived machines, or on public projects run energy tests after
+  merge or on a schedule.
 - Check out base and head into separate paths; run the gate script and budget from the base checkout.
 - Give the gate script a fresh virtual environment per job, with its dependencies pinned.
 - Post the report even when the gate fails.
@@ -141,7 +139,7 @@ Handle RAPL counter wrap. The Green AI Guide page has a complete illustrative ga
 CI measures a fixed workload on test hardware. It does not see the production request mix, cache hit rates,
 serving utilisation and idle capacity, the provider's energy for hosted models (any watt-hour figure is an
 estimate), grid carbon intensity, embodied carbon, or rebound in use. Treat CI numbers as regression signals, not
-figures for a report, and measure production too (see [observability.md](observability.md)). Energy tests use
+figures for a report, and measure production too (see [observability](observability.md)). Energy tests use
 energy themselves: a handful of tasks per pull request, a fuller suite on a schedule.
 
 Before asking an AI assistant to optimise code for energy, check the change can pay back: the energy saved per

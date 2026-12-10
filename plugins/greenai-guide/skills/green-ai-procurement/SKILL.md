@@ -1,7 +1,6 @@
 ---
 name: green-ai-procurement
 description: "Writes the environmental part of an AI purchase: picks criteria proportionate to what is being bought, drafts supplier questions with marking guides, suggests contract clauses and optional reporting KPIs, and explains how to judge supplier answers (evidence versus claims, red flags). Based on the Green AI Guide AI procurement criteria builder. Use when someone is buying, renewing or tendering for an AI API or model service, SaaS with AI features, custom AI development or consultancy, GPU hosting or cloud capacity, or AI hardware, or asks things like 'what should I ask AI vendors about sustainability', 'green AI tender questions', 'RFP sustainability criteria for AI', 'contract clause for AI energy reporting', 'how do I score supplier answers' or 'is this supplier's carbon neutral claim credible'. Not for estimating your own AI footprint (use measure-ai-energy) or choosing which model to build with (use right-size-ai)."
-license: CC-BY-4.0
 metadata:
   claude-ai-description: "Supplier questions, scoring and contract clauses for buying AI with green criteria, from the Green AI Guide AI procurement criteria builder."
 ---
@@ -23,19 +22,19 @@ a claim, add a legal obligation that is not there, or invent a threshold.
 - **Never invent figures.** Do not supply benchmark values, "typical" energy per request or target percentages of
   your own. If the user wants a number, cite Green AI Guide or the primary source it names, give ranges with their
   assumptions and boundary, and say when no reliable figure exists.
-- **If the Green AI Guide MCP tools are available** (`answer_how_do_i`, `search_guides`), call them to fetch the current
+- **If the Green AI Guide MCP tools are available** (`answer_how_do_i`, `search_guides`), call them to read the current
   page text before quoting any figure or rule; otherwise cite the page by title. Use `find_products` or `find_consultants`
   only if the user asks for suppliers or advisers.
 - **Links come from the tools.** To give the reader a link to a Green AI Guide page, look the page up with the Green AI Guide MCP tools
-  (`search_guides` or `answer_how_do_i`, argument `query`), which return each page's URL, and cite that URL. Never
-  write a URL from memory or invent one. Without the tools, cite the page by its title.
+  (`search_guides` or `answer_how_do_i`, argument `query`), which return a link for each page, and cite that link.
+  Never write a link from memory or invent one. Without the tools, cite the page by its title.
 - **Not legal advice.** Say once, plainly, that the criteria are a starting point, not legal advice, and that the
   user's legal or procurement team should check clauses against the procurement law and policies that apply to them
   (public buyers must usually accept equivalent evidence to any standard they name).
 - **Be proportionate.** A small SaaS renewal needs three or four questions, not a full tender pack.
 - **Frame it as quality.** Efficient, well-measured services are better services. Do not moralise.
 
-## Workflow
+## Steps
 
 ### Clarify the purchase
 
@@ -78,8 +77,8 @@ figures will be used.
 The builder has four kinds of criterion: **minimum requirements** (pass/fail), **scored questions** (marked 0, 2, 3
 or 4), **detailed reporting KPIs** and **contract clauses**. Each has a level and the buying types it applies to.
 Include a criterion when its level is at or below the chosen level and it applies to at least one chosen type
-(as the *AI procurement criteria builder* does). Read [references/supplier-questions.md](references/supplier-questions.md) for the full set with levels, types and
-suggested weights, and [references/contract-clauses.md](references/contract-clauses.md) for the clauses.
+(as the *AI procurement criteria builder* does). Read [supplier questions](references/supplier-questions.md) for the full set with levels, types and
+suggested weights, and [contract clauses](references/contract-clauses.md) for the clauses.
 
 When the user wants something minimal (a renewal email, a quick quote), start from these, which the procurement guide
 suggests adding to any AI purchase:
@@ -112,7 +111,7 @@ hardware) end of life. Tell the user to adapt them with their legal team.
 ### Judge the answers
 
 When the user has supplier responses, read
-[references/evaluating-answers.md](references/evaluating-answers.md) and apply it: distinguish measured, attributed
+[evaluating answers](references/evaluating-answers.md) and apply it: distinguish measured, attributed
 and estimated figures; check the boundary; separate location-based from market-based carbon; and treat company-wide
 totals, net zero pledges and offsets as context, not evidence about the service.
 
@@ -149,11 +148,11 @@ For a renewal or a quick check, compress this into a short list of questions the
 
 ## Reference files
 
-- [references/supplier-questions.md](references/supplier-questions.md): read when selecting criteria or drafting
+- [supplier questions](references/supplier-questions.md): read when selecting criteria or drafting
   questions. Every requirement, scored question and KPI, with level, types, weight and minimum.
-- [references/contract-clauses.md](references/contract-clauses.md): read when drafting the contract annex, and for the
+- [contract clauses](references/contract-clauses.md): read when drafting the contract annex, and for the
   laws and standards the criteria point to (EU AI Act, EU data-centre reporting, CSRD, UK public procurement rules).
-- [references/evaluating-answers.md](references/evaluating-answers.md): read when marking responses or testing a
+- [evaluating answers](references/evaluating-answers.md): read when marking responses or testing a
   supplier's green claim.
 
 ## Further reading on Green AI Guide

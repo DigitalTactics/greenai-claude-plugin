@@ -78,7 +78,7 @@ Guide pages: *How do I find a task-specific model instead of using a general cha
 
 Test: does the small model pass most tasks but fail a recognisable type, or fail on a minority that a check can
 catch? Then route rather than choose one model. Designs, threshold tuning and logging are in
-[techniques.md](techniques.md#routing-and-cascades).
+[techniques](techniques.md#routing-and-cascades).
 
 ## Rung: large general model
 
@@ -105,7 +105,7 @@ Work down this list and stop at the first that does the job:
 - Multiple agents, only for tasks that are broad, valuable and genuinely parallel.
 
 Within any of these, use small models for simple sub-tasks such as classification, extraction and formatting, and
-keep large models for the hard reasoning. Guardrails are in [techniques.md](techniques.md#agents). Evidence:
+keep large models for the hard reasoning. Guardrails are in [techniques](techniques.md#agents). Evidence:
 *Agentic AI and token waste*.
 
 ## Retrieval or fine-tuning?

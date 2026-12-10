@@ -24,7 +24,7 @@ gap is honest, a missing one misleads. Every number must come from the user's ow
   - In: [accelerator, rest of server, idle and reserved capacity, data-centre overhead (PUE), ...]
   - Out, and why: [network, users' devices, embodied emissions, training, human review, ...]
 - Method: [measured / attributed / estimated]
-  - Tools and versions: [e.g. CodeCarbon, EcoLogits, NVML, Kepler, with versions]
+  - Tools and versions: [for example CodeCarbon, EcoLogits, NVML, Kepler, with versions]
   - Sampling: [rate, whole-job integration]
   - Idle baseline: [measured how; included or reported separately]
   - Allocation rule for shared energy: [busy time / token weight / pro rata idle]
@@ -118,7 +118,7 @@ Fill the Hugging Face `co2_eq_emissions` field: emissions in grams, the source o
 
 ## Short public statement
 
-Use only after the claims checklist passes (see [honest-claims.md](honest-claims.md)):
+Use only after the claims checklist passes (see [honest claims](honest-claims.md)):
 
 ```markdown
 [Feature] used [x] Wh per [successful task] in [month and year], [measured / estimated]

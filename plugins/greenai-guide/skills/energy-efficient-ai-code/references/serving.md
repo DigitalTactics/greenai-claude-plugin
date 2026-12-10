@@ -13,12 +13,12 @@ sizes, not just latency.
   still drawing power. Kwon and colleagues reported that vLLM, with paged key-value cache management, gave 2 to 4
   times the throughput of earlier systems at the same latency
   (*How do I cut the energy of serving a model in production?*).
-- **Half precision or a tested quantised build** (below).
+- **Half precision or a tested quantised version** (below).
 - **Optimised code paths:** efficient attention kernels (SDPA, FlashAttention), a static KV cache with compilation
   where the library supports it. These are often available but off by default. Warm up compiled models before
   measuring.
 - **Runtime and hardware chosen on evidence:** benchmark two or three runtimes and GPU types at real batch sizes
-  rather than using whatever trained the model. See [cpu-vs-gpu.md](cpu-vs-gpu.md).
+  rather than using whatever trained the model. See the [CPU versus GPU reference](cpu-vs-gpu.md).
 - **Scale down or to zero when traffic is low** (below).
 - **Cap output length and cache identical requests** at the application layer.
 
@@ -26,11 +26,11 @@ sizes, not just latency.
 
 Fewer bits per weight means less memory, often fewer or smaller GPUs, and often less energy per answer.
 
-- Check for a ready-quantised release first (GGUF for llama.cpp, and others); otherwise quantise with a method your
+- Check for a ready-quantised release first (GGUF for llama-cpp, and others); otherwise quantise with a method your
   library supports, starting at 8 bits, then try 4 bits if quality holds and you need more memory. Calibration-based
   methods tend to preserve quality better at 4 bits
   (*How do I quantise a model?*).
-- Dettmers and colleagues showed with LLM.int8() that 8-bit inference can cut the memory needed by half while
+- Dettmers and colleagues showed with their LLM int8 method that 8-bit inference can cut the memory needed by half while
   retaining full-precision performance, for models up to 175 billion parameters; UNESCO and University College
   London report that compression such as quantisation can save up to 44% of energy
   (*How do I quantise a model?*).

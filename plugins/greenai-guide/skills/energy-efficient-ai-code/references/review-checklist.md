@@ -1,8 +1,8 @@
 # Review checklist for AI-calling code: signs, fixes, verification
 
 Read this when reviewing a diff or codebase that calls models, runs agents, builds retrieval pipelines, or serves
-models, and you need the detail behind each item in SKILL.md: what it looks like in code, the fix to suggest and how
-to prove the fix worked. Pattern names refer to [design-patterns.md](design-patterns.md).
+models, and you need the detail behind each item in the skill's checklist: what it looks like in code, the fix to suggest and how
+to prove the fix worked. Pattern names refer to [design patterns](design-patterns.md).
 
 ## Contents
 
@@ -20,7 +20,7 @@ to prove the fix worked. Pattern names refer to [design-patterns.md](design-patt
 ## How to run a review
 
 - Find every model call site: SDK clients (`.create(`, `.complete(`, `.generate(`, `messages.`, `chat.`),
-  HTTP calls to inference endpoints, embedding calls, agent framework entry points, and serving config files.
+  direct web requests to inference services, embedding calls, agent framework entry points, and serving config files.
 - For each, trace what triggers it (user action, event, schedule, loop) and how often.
 - Walk the sections below in order: the earlier ones multiply cost, the later ones trim it.
 - For each finding, give the location, what wastes work, the fix and how to verify it. Do not promise a
@@ -88,22 +88,22 @@ with a 10,000-token input (*A catalogue of green AI design patterns*).
 
 | Sign in code | Fix | Verify |
 |---|---|---|
-| No record of tokens, model, latency, outcome per call | Span per call with GenAI attributes and token counters (see [observability.md](observability.md)) | Dashboard shows tokens per successful task |
+| No record of tokens, model, latency, outcome per call | Span per call with GenAI attributes and token counters (see [observability](observability.md)) | Dashboard shows tokens per successful task |
 | No task ID tying calls together | Task span or ID; outcome counter per task | Energy or tokens per successful task computable |
 | Prompt or response text logged by default | Counts, not content; content opt-in, access-controlled, short expiry | Log sample review |
 | User or request IDs as metric labels | Spans only | Series count |
 | Energy figure with no method label, or invented coefficients | Label measured, attributed or estimated; no coefficients, no estimate | Code review of the estimate |
-| No CI check on tokens or calls for representative tasks | Token and call budget per task, read from the target branch (see [ci-energy-tests.md](ci-energy-tests.md)) | CI fails on a deliberate prompt bloat |
+| No CI check on tokens or calls for representative tasks | Token and call budget per task, read from the target branch (see [CI energy tests](ci-energy-tests.md)) | CI fails on a deliberate prompt bloat |
 
 ## Self-hosted serving
 
 | Sign in config or code | Fix | Verify |
 |---|---|---|
-| Plain framework `generate()` loop behind an HTTP handler, one request at a time | Inference server with continuous batching | Energy per successful request at real concurrency |
-| Full-precision weights | Half precision or a tested quantised build | Evaluation score and energy per request, same hardware and load |
+| Plain framework `generate()` loop behind a web request handler, one request at a time | Inference server with continuous batching | Energy per successful request at real concurrency |
+| Full-precision weights | Half precision or a tested quantised version | Evaluation score and energy per request, same hardware and load |
 | Efficient attention, static KV cache or compilation available but off | Turn on; warm up before measuring | Energy per request before and after |
 | Minimum replicas above zero on non-production; notebooks with no idle timeout | Scale to zero out of hours; auto-stop; destroy dates | Idle GPU-hours per team |
-| Hardware chosen from peak tokens per second | Benchmark energy per successful request at several load levels including idle (see [cpu-vs-gpu.md](cpu-vs-gpu.md)) | Break-even rate against real traffic |
+| Hardware chosen from peak tokens per second | Benchmark energy per successful request at several load levels including idle (see [CPU versus GPU](cpu-vs-gpu.md)) | Break-even rate against real traffic |
 | Speculative decoding enabled on speed results alone | Measure energy per request; check draft acceptance on production-like traffic | Energy per request with and without |
 
 ## Reviewing AI-written or AI-optimised code
@@ -129,7 +129,7 @@ with a 10,000-token input (*A catalogue of green AI design patterns*).
 Group by impact (multipliers first), then by file. For each finding:
 
 ```text
-[high] src/support/agent.py run_agent()  Agent loop has no step or token limit; a stuck run calls the model until timeout.
+[high] src/support/agent, run_agent()  Agent loop has no step or token limit; a stuck run calls the model until timeout.
 Fix: add a stop condition, a step limit and a per-task token budget; stop cleanly with a reason (bounded agent loop).
 Verify: unit test that a looping fake model stops at the limit; track steps per completed task.
 ```

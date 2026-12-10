@@ -1,7 +1,6 @@
 ---
 name: energy-efficient-ai-code
 description: Applies Green AI Guide's Green AI engineering practice to code that calls or runs AI models. Use when writing, refactoring or reviewing code that calls an LLM or model API, builds an agent loop, RAG pipeline, router or cascade, caches model responses, or serves a self-hosted model; when asked to make AI code more energy-efficient, cut tokens or model calls, choose CPU or GPU inference, quantise, batch, use speculative decoding or stop GPUs sitting idle; when adding token budgets or energy regression tests to CI; or when instrumenting tokens, calls, model and outcome to track energy per successful task. Includes a code review checklist and short code sketches. Not for deciding which model or approach a product should use in the first place (use right-size-ai), for estimating or reporting energy, carbon or water figures (use measure-ai-energy), or for supplier questions when buying AI (use green-ai-procurement).
-license: CC-BY-4.0
 metadata:
   claude-ai-description: "Write and review code that calls or runs AI models efficiently: green AI design patterns, CPU or GPU inference, CI energy tests, observability."
 ---
@@ -25,11 +24,11 @@ belongs to right-size-ai; producing energy or carbon figures for a report belong
 - **Count per successful task.** Retries, escalations, failed gates and wrong cached answers all cost energy and
   deliver nothing. A change that saves tokens on the first call but causes a retry has saved nothing.
 - **Quality first.** Every efficiency change needs an evaluation set or test that proves quality held.
-- **If the Green AI Guide MCP tools are available**, call `answer_how_do_i` or `search_guides` to fetch the current
+- **If the Green AI Guide MCP tools are available**, call `answer_how_do_i` or `search_guides` to read the current
   page text before quoting a figure; otherwise cite the page by title.
 - **Links come from the tools.** To give the reader a link to a Green AI Guide page, look the page up with the Green AI Guide MCP tools
-  (`search_guides` or `answer_how_do_i`, argument `query`), which return each page's URL, and cite that URL. Never
-  write a URL from memory or invent one. Without the tools, cite the page by its title.
+  (`search_guides` or `answer_how_do_i`, argument `query`), which return a link for each page, and cite that link.
+  Never write a link from memory or invent one. Without the tools, cite the page by its title.
 
 ## Writing new AI-calling code
 
@@ -63,22 +62,25 @@ Minimal shape of a bounded cascade with a budget (adapt; names are placeholders)
 ```python
 def run_task(request, tiers, gates, budget, cache, handlers):
     for handler in handlers:                       # deterministic first
-        if (answer := handler(request)) is not None:
+        answer = handler(request)
+        if answer is not None:
             return Result(answer, route="deterministic")
     key = cache_key(request, POLICY_VERSION)       # policy version covers model, prompt, docs
-    if (hit := cache.get(key)) is not None:
+    hit = cache_get(cache, key)
+    if hit is not None:
         return Result(hit, route="cache")
     for tier in tiers:                             # ordered small to large
-        budget.check_before_call(tier.max_output_tokens)   # raises BudgetExceeded: stop cleanly
-        draft = tier.model.complete(request, max_output_tokens=tier.max_output_tokens)
-        budget.charge(draft)                       # failed attempts still count
+        cap = tier["max_output_tokens"]
+        check_budget(budget, cap)                  # raises BudgetExceeded: stop cleanly
+        draft = complete(tier["model"], request, max_output_tokens=cap)
+        charge(budget, draft)                      # failed attempts still count
         if all(gate(request, draft) for gate in gates):
-            cache.put(key, draft.text)
-            return Result(draft.text, route=tier.name)
+            cache_put(cache, key, draft["text"])
+            return Result(draft["text"], route=tier["name"])
     return Result(None, route="failed: no tier passed")
 ```
 
-Read [references/design-patterns.md](references/design-patterns.md) for all eighteen patterns with trade-offs,
+Read [design patterns](references/design-patterns.md) for all eighteen patterns with trade-offs,
 measures and sketches (bounded agent loop, carbon-aware submit, structured output).
 
 ## Reviewing AI-calling code
@@ -118,12 +120,12 @@ reasoning always on) before single-call tweaks. Do not claim an energy saving fo
 **Self-hosted serving**
 
 - [ ] No continuous batching; benchmarks at batch size one when production runs concurrently, or the reverse
-- [ ] Full precision where a tested half-precision or quantised build would pass the evaluation set
+- [ ] Full precision where a tested half-precision or quantised version would pass the evaluation set
 - [ ] Optimised attention, static KV cache or compilation available but off
 - [ ] Replicas, notebooks or dev GPUs left running with no traffic; no scale-to-zero or auto-stop
 - [ ] Hardware chosen on peak tokens per second rather than energy per successful request at real traffic
 
-Read [references/review-checklist.md](references/review-checklist.md) for what each item looks like in code,
+Read [review checklist](references/review-checklist.md) for what each item looks like in code,
 the fix to suggest and how to verify it, plus how to judge whether an AI-assisted optimisation pays back.
 
 ## Serving and hardware decisions
@@ -133,24 +135,24 @@ Use these when the code runs the model itself:
 - **CPU or GPU** is decided by traffic, not by brand. A CPU can win for small or quantised models, sparse or
   batch-size-one traffic and servers already running; a GPU usually wins once there is enough concurrent traffic to
   batch. Benchmark energy per successful request at several steady load levels including idle, and read off the
-  break-even rate. Read [references/cpu-vs-gpu.md](references/cpu-vs-gpu.md).
+  break-even rate. Read [CPU versus GPU](references/cpu-vs-gpu.md).
 - **Quantise, batch, speculative decoding, idle hardware:** turn on the optimised paths, test quality on your own
   evaluation set, and keep a change only if measured energy per request falls, not just latency. Read
-  [references/serving.md](references/serving.md).
+  [serving](references/serving.md).
 
 ## CI energy tests
 
-Add a token and call budget per representative task on any runner (tokens are deterministic for a fixed prompt);
-add CPU time everywhere and hardware counters (RAPL, NVML) only on a dedicated runner you control. Compare base and
+Add a token and call budget per representative task on any CI machine (tokens are deterministic for a fixed prompt);
+add CPU time everywhere and hardware counters (RAPL, NVML) only on a dedicated CI machine you control. Compare base and
 head in the same job, interleaved and repeated, with a tolerance band and a statistical test; read budgets from the
-target branch so a pull request cannot loosen its own gate. Read [references/ci-energy-tests.md](references/ci-energy-tests.md).
+target branch so a pull request cannot loosen its own gate. Read [CI energy tests](references/ci-energy-tests.md).
 
 ## Observability
 
 Record, per model call, model, tokens in and out, cached tokens, latency, retries, tool calls, outcome, hardware
 pool and region, using the OpenTelemetry GenAI attribute names where they exist and your own namespace for energy.
 Label every energy figure measured, attributed or estimated. Track energy (or tokens) per successful task with the
-total beside it, and alert on it like latency. Read [references/observability.md](references/observability.md).
+total beside it, and alert on it like latency. Read [observability](references/observability.md).
 
 ## Figures worth knowing
 

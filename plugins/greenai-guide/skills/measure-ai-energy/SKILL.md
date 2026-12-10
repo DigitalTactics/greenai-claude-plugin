@@ -1,7 +1,6 @@
 ---
 name: measure-ai-energy
 description: "Estimates, measures and reports the energy, carbon and water of AI work honestly, following Green AI Guide: meter what you control, estimate what you cannot, state the boundary, give ranges with assumptions, report per successful task next to the total, use location-based grid data, and add PUE, WUE, embodied carbon and an SCI score. Includes a reporting template and an honest-claims checklist against greenwashing. Use when someone asks how much energy, carbon or water an AI prompt, API call, model, training run or feature uses, wants to measure AI energy with CodeCarbon or EcoLogits, needs a baseline to prove a saving, reports AI emissions in a sustainability report or research paper, or writes or checks a green AI claim. Not for picking a smaller model (right-size-ai), efficient inference code or telemetry (energy-efficient-ai-code) or supplier questions (green-ai-procurement)."
-license: CC-BY-4.0
 metadata:
   claude-ai-description: "Estimate and report AI energy, carbon and water honestly: ranges, sources, location vs market based, no unsupported green claims."
 ---
@@ -24,13 +23,13 @@ claim what you have not measured.
 - **State the boundary** with every figure, including what was left out and why.
 - **Report per unit of useful work and the total, side by side**, with quality or success rate.
 - **Energy is the primary metric.** Carbon depends on the grid; energy depends on the work.
-- If the Green AI Guide MCP tools are available, call `answer_how_do_i` or `search_guides` to fetch the current page
+- If the Green AI Guide MCP tools are available, call `answer_how_do_i` or `search_guides` to read the current page
   text before quoting a figure. Otherwise cite the page by title and quote it exactly.
 - To give the reader a link to a Green AI Guide page, look the page up with the Green AI Guide MCP tools
-  (`search_guides` or `answer_how_do_i`, argument `query`), which return each page's URL, and cite that URL. Never
-  write a URL from memory or invent one. Without the tools, cite the page by its title.
+  (`search_guides` or `answer_how_do_i`, argument `query`), which return a link for each page, and cite that link.
+  Never write a link from memory or invent one. Without the tools, cite the page by its title.
 
-## Workflow
+## Steps
 
 Work through these steps in order; skip only those the question does not need.
 
@@ -72,11 +71,11 @@ Meter the hardware you control; estimate the services you do not.
 | Kubernetes or serving fleet | Node energy attributed to workloads | Kepler, NVIDIA DCGM exporter |
 | Public cloud VMs | Estimate from utilisation and billing | Cloud Carbon Footprint, provider carbon dashboards |
 | Hosted AI APIs | Estimate from tokens and model assumptions | EcoLogits |
-| Comparing open models before choosing | Standard benchmark | Hugging Face AI Energy Score, ML.ENERGY Leaderboard |
+| Comparing open models before choosing | Standard benchmark | Hugging Face AI Energy Score, ML Energy Leaderboard |
 | Past jobs with no logs | Calculator | Green Algorithms, Machine Learning CO2 Impact calculator (Green AI Guide: *How do I measure the carbon footprint of training a model?*) |
 
 CodeCarbon's own guidance draws the same line: CodeCarbon for hardware you manage, EcoLogits for remote generative
-AI services. Tool detail and limits: [references/methods-and-tools.md](references/methods-and-tools.md).
+AI services. Tool detail and limits: [methods and tools](references/methods-and-tools.md).
 
 ### Measure so the number holds up
 
@@ -106,7 +105,7 @@ rather than any headline average.
 - **Embodied carbon:** the hardware's manufacturing emissions shared by time reserved and fraction used, divided
   over its expected life. If you leave it out, say so.
 
-Formulas, data sources, PUE and WUE: [references/carbon-and-water.md](references/carbon-and-water.md).
+Formulas, data sources, PUE and WUE: [carbon and water](references/carbon-and-water.md).
 
 ### Express it as a rate and a total
 
@@ -117,9 +116,9 @@ rises, that is the rebound effect, and the report should show it.
 
 ### Report and check the wording
 
-Fill in [references/reporting-template.md](references/reporting-template.md) for any figure that leaves the team.
+Fill in [reporting template](references/reporting-template.md) for any figure that leaves the team.
 Before any figure appears in marketing, a sustainability report or a paper, run the checklist below and, for
-public claims, [references/honest-claims.md](references/honest-claims.md).
+public claims, [honest claims](references/honest-claims.md).
 
 ## Quick routes for common requests
 
@@ -133,7 +132,7 @@ public claims, [references/honest-claims.md](references/honest-claims.md).
   claim only differences bigger than the spread, and never count a cleaner grid as efficiency.
 - **"Compare models."** AI Energy Score where it covers the task (stars compare only within a task), otherwise the
   same prompts, batch size, lengths, hardware and region for each, per successful task with quality.
-- **"Is this claim true?"** Apply the six questions in [references/honest-claims.md](references/honest-claims.md).
+- **"Is this claim true?"** Apply the six questions in [honest claims](references/honest-claims.md).
 
 ## Honest-claims checklist
 
@@ -154,13 +153,13 @@ Run this before any figure is published or quoted to a customer:
 
 ## Reference files
 
-- [references/methods-and-tools.md](references/methods-and-tools.md): read when choosing or using a measurement
+- [methods and tools](references/methods-and-tools.md): read when choosing or using a measurement
   tool, attributing node energy to requests, comparing models, or measuring training.
-- [references/carbon-and-water.md](references/carbon-and-water.md): read when converting energy to carbon or
+- [carbon and water](references/carbon-and-water.md): read when converting energy to carbon or
   water, explaining location-based versus market-based, PUE and WUE, embodied carbon or calculating SCI.
-- [references/reporting-template.md](references/reporting-template.md): read when writing a measurement method,
+- [reporting template](references/reporting-template.md): read when writing a measurement method,
   a sustainability report section, a research paper table or a model card entry.
-- [references/honest-claims.md](references/honest-claims.md): read when writing, reviewing or checking a public
+- [honest claims](references/honest-claims.md): read when writing, reviewing or checking a public
   environmental claim, or when the rules in the UK, EU or US matter.
 
 ## Further reading on Green AI Guide

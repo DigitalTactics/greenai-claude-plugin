@@ -2,6 +2,18 @@
 
 All notable changes to this plugin are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.3.1 (2026-12-10)
+
+More changes for the plugin directory's content rules.
+
+- Code sketches use plain function calls and dictionary lookups instead of dotted names, and the observability
+  reference describes the OpenTelemetry attributes in words (take the exact names from the conventions you pin).
+  Dotted product and call names in the text are rephrased, and links to reference files use words as their text.
+- Wording of the install and download family (fetch, runner, endpoint, HTTP, Docker, URL and similar) rephrased.
+- The skills no longer carry a `license` field, the manifest no longer names its licence, and the plugin's README and
+  licence file no longer name each other; the README states the licences.
+- `scripts/check_policy.py` checks all of these.
+
 ## 1.3.0 (2026-12-10)
 
 Changes for the plugin directory's content rules.

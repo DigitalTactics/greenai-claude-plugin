@@ -42,11 +42,12 @@ prompt version, retrieved document versions, permissions); expiry matched to how
 data in the cache needs the same protection as the source. Measure: hit rate, stale-answer complaints.
 
 ```python
-key = sha256(f"{model}|{prompt_version}|{doc_versions}|{normalise(request)}".encode()).hexdigest()
-if (hit := cache.get(key)) is not None:
+key = cache_key(model, prompt_version, doc_versions, normalise(request))   # a hash of all four
+hit = cache_get(cache, key)
+if hit is not None:
     return hit
 answer = call_model(request)
-cache.set(key, answer, ttl=CACHE_TTL)
+cache_set(cache, key, answer, ttl=CACHE_TTL)
 return answer
 ```
 
@@ -75,10 +76,10 @@ total tokens per successful task across all attempts.
 
 ```python
 for tier in tiers:                     # ordered small to large
-    if budget.exhausted():
+    if budget_exhausted(budget):
         return Failure("budget")
-    draft = tier.complete(request, max_output_tokens=tier.cap)
-    budget.charge(draft)
+    draft = complete(tier, request, max_output_tokens=tier["cap"])
+    charge(budget, draft)
     if all(gate(draft) for gate in gates):
         return draft
 return Failure("no tier passed")
@@ -92,7 +93,7 @@ on, quality with and without.
 
 **Right-size and quantise.** Pick the smallest model that passes, then test a quantised version. A smaller or
 lower-precision model is not always faster or leaner on every workload, so measure energy per request on the same
-hardware and load before and after. See [references/serving.md](serving.md).
+hardware and load before and after. See the [serving reference](serving.md).
 
 ## Shrink the call
 
@@ -112,8 +113,8 @@ Measure: input tokens per call, retrieval recall on a labelled set, answer quali
 too tight truncates and forces retries. Measure: output tokens per call, schema-failure and truncation rates.
 
 ```python
-reply = model.complete(prompt, max_output_tokens=OUTPUT_CAP, response_format=INVOICE_SCHEMA)
-invoice = Invoice.model_validate_json(reply.text)   # fail fast, don't re-ask in prose
+reply = complete(model, prompt, max_output_tokens=OUTPUT_CAP, response_format=INVOICE_SCHEMA)
+invoice = parse_invoice(reply["text"])   # validate against the schema; fail fast, don't re-ask in prose
 ```
 
 ## Bound the process
@@ -125,13 +126,13 @@ traces. Measure: steps and tokens per completed task, share of runs ended by a l
 ```python
 seen = set()
 for _ in range(MAX_STEPS):
-    action = agent.next_action(state)
-    if action.is_done or goal_met(state):
-        return state.result
-    fingerprint = (action.tool, action.args_hash)
+    action = next_action(state)
+    if action["done"] or goal_met(state):
+        return state["result"]
+    fingerprint = (action["tool"], action["args_hash"])
     if fingerprint in seen:
         return stop(state, reason="repeated action")
-    seen.add(fingerprint)
+    seen |= {fingerprint}
     state = execute(action, state, budget)   # raises BudgetExceeded, never retries silently
 return stop(state, reason="step limit")
 ```
@@ -151,7 +152,7 @@ throughput 2 to 4 times at the same latency compared with earlier serving system
 item, before and after.
 
 **Early exit and speculative decoding.** Adaptive computation when you control the serving stack. Speed-ups are not
-energy savings; measure energy per request directly. See [references/serving.md](serving.md).
+energy savings; measure energy per request directly. See the [serving reference](serving.md).
 
 ## Better time and place
 
@@ -162,11 +163,11 @@ carbon-intensity forecast; choose low-carbon regions where latency and data rule
 forecast.
 
 ```python
-window = min(forecast(region, hours=FORECAST_HOURS), key=lambda slot: slot.g_co2_per_kwh)
-if window.start - now() <= job.max_delay:
-    queue.submit(job, not_before=window.start)
+window = min(forecast(region, hours=FORECAST_HOURS), key=lambda slot: slot["g_co2_per_kwh"])
+if window["start"] - now() <= job["max_delay"]:
+    submit(queue, job, not_before=window["start"])
 else:
-    queue.submit(job)                      # the deadline wins over the forecast
+    submit(queue, job)                     # the deadline wins over the forecast
 ```
 
 **Edge offload.** Run a small or quantised model on the device or a nearby server and send only hard cases to the

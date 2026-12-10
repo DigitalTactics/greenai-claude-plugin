@@ -34,14 +34,14 @@ showed in 2024 that network energy is mostly a fixed baseline
 | Metering smart plug | Whole machine at the wall; checks other tools | Measured |
 | `perf`, powercap, Scaphandre, PowerJoular | Read processor counters (RAPL on many Intel and AMD chips) for CPU and memory energy on Linux | Measured |
 | `nvidia-smi`, NVML | GPU power telemetry, sampled rather than continuous | Measured (sampled) |
-| CodeCarbon | Open-source Python package; estimates processor, GPU and memory power and applies regional grid intensity | Estimated |
+| CodeCarbon | Open-source Python library; estimates processor, GPU and memory power and applies regional grid intensity | Estimated |
 | Slurm `sacct` | ConsumedEnergy field in cluster accounting, where enabled | Measured by the cluster |
 | Kepler | CNCF Sandbox project exporting node, pod and container energy to Prometheus; splits measured active power by CPU time; NVIDIA GPU support experimental | Attributed |
 | NVIDIA DCGM exporter | GPU energy and power counters for Prometheus | Measured |
 | Cloud Carbon Footprint, provider dashboards | Cloud estimates from utilisation and billing | Estimated |
 | EcoLogits | Wraps the client libraries of common AI providers and returns estimated energy and global-warming impact per request from model and token counts | Estimated |
 | Hugging Face AI Energy Score | Standard benchmark of measured GPU energy per task, with star ratings | Measured in a test set-up |
-| ML.ENERGY Leaderboard | Open benchmark of inference energy for open models on known hardware | Measured in a test set-up |
+| ML Energy Leaderboard | Open benchmark of inference energy for open models on known hardware | Measured in a test set-up |
 | Green Algorithms, Machine Learning CO2 Impact calculator | Calculators from hardware, run time, memory or provider and location, for jobs you did not log (Green AI Guide: *How do I measure the carbon footprint of training a model?*) | Estimated |
 
 The CO2 calculator and Green Algorithms are described in Green AI Guide's *How do I measure the carbon footprint of

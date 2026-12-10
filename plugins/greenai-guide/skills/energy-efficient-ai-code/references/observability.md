@@ -19,19 +19,21 @@ Read this when instrumenting model calls, agents or serving nodes, or when a fea
 
 Low-cardinality metrics plus one trace span per model call; leave out the content.
 
-| Field | Attribute name | Why |
+| Field | GenAI convention attribute | Why |
 |---|---|---|
-| Operation, provider | `gen_ai.operation.name`, `gen_ai.provider.name` | Separates chat, embeddings, tools, retrieval |
-| Model requested and served | `gen_ai.request.model`, `gen_ai.response.model` | Routers change it per call |
-| Tokens in and out | `gen_ai.usage.input_tokens`, `gen_ai.usage.output_tokens` | Energy rises with tokens |
-| Cached and reasoning tokens | `gen_ai.usage.cache_read.input_tokens`, `gen_ai.usage.reasoning.output_tokens` | Cache reads avoid work; reasoning adds it |
-| Output cap | `gen_ai.request.max_tokens` | Shows whether limits are set at all |
-| Latency | `gen_ai.client.inference.duration` | Busy time is an attribution key |
-| Outcome | `error.type`, your own task outcome | Failed calls cost energy and deliver nothing |
+| Operation, provider | operation name, provider name | Separates chat, embeddings, tools, retrieval |
+| Model requested and served | request model, response model | Routers change it per call |
+| Tokens in and out | input and output token usage | Energy rises with tokens |
+| Cached and reasoning tokens | cache-read input tokens, reasoning output tokens | Cache reads avoid work; reasoning adds it |
+| Output cap | request maximum tokens | Shows whether limits are set at all |
+| Latency | client inference duration | Busy time is an attribution key |
+| Outcome | error type, plus your own task outcome | Failed calls cost energy and deliver nothing |
 | Retries, response-cache hits | your own counters | Retries multiply cost; hits avoid calls |
-| Agent and tool steps | `gen_ai.agent.name`, `gen_ai.tool.name` | Loops are the usual runaway |
-| Hardware pool, region, time | your pool label, `cloud.region` | Explains energy per token; needed for carbon |
+| Agent and tool steps | agent name, tool name | Loops are the usual runaway |
+| Hardware pool, region, time | your pool label, the cloud region resource attribute | Explains energy per token; needed for carbon |
 | Energy | your own metric in joules, with a method label | The thing to manage |
+
+Take the exact attribute names from the OpenTelemetry GenAI semantic conventions for the version you pin.
 
 Keep request, user and conversation IDs on spans only, never as metric labels.
 
@@ -65,14 +67,13 @@ They moved to their own repository and released v0.1.0 in November 2026; they ar
 pin the version you implement and expect renames
 (*How to build AI energy observability*). Points that matter in code:
 
-- Totals come from the usage counters (`gen_ai.client.inference.usage.input_tokens` and `...output_tokens`,
-  labelled by modality); the per-operation histograms show spread and should not be used for totals.
-- Inference spans are named `{operation} {model}`; an agent run is an `invoke_agent {agent}` span and each tool run
-  an `execute_tool {tool}` span. Model and tool calls per agent run are early warnings of loops.
+- Totals come from the client token usage counters (input and output, labelled by modality); the per-operation histograms show spread and should not be used for totals.
+- Inference spans are named after the operation and the model; an agent run gets an agent invocation span and each
+  tool run a tool execution span. Model and tool calls per agent run are early warnings of loops.
 - Prompt, response, system-instruction and tool-definition attributes are Opt-In and likely to contain personal
   data. Leave them off in production.
-- For node and device telemetry you collect yourself, OpenTelemetry's hardware conventions define `hw.energy` (a
-  counter in joules) and `hw.power` (a gauge in watts); prefer `hw.energy`.
+- For node and device telemetry you collect yourself, OpenTelemetry's hardware conventions define a hardware energy
+  counter in joules and a hardware power gauge in watts; prefer the energy counter.
 
 ## Prometheus, Kepler and GPU exporters
 
@@ -84,43 +85,26 @@ pin the version you implement and expect renames
   more than absolute power budgets.
 - **GPU exporters** (such as NVIDIA's DCGM exporter) publish an energy counter; check metric names for the version
   you deploy.
-- **Serving metrics** (for example the token counters llama.cpp's server can publish) let you check measured node energy
+- **Serving metrics** (for example the token counters the llama-cpp server can publish) let you check measured node energy
   against server-side tokens.
 
 ## Instrumentation sketch
 
 Wrap each model call in a span, record token counters and duration, and add an energy counter only when you have
-coefficients you fitted yourself. Names under `example.*` stand for your own namespace.
+coefficients you fitted yourself. In outline, for each model call:
 
-```python
-def chat(client, model, messages, *, provider, pool, region, feature, max_tokens):
-    base = {"gen_ai.operation.name": "chat", "gen_ai.provider.name": provider,
-            "gen_ai.request.model": model}
-    labels = {**base, "example.pool": pool, "cloud.region": region, "example.feature": feature}
-    with tracer.start_as_current_span(f"chat {model}", kind=SpanKind.CLIENT,
-                                      attributes={**base, "gen_ai.request.max_tokens": max_tokens}) as span:
-        start = time.monotonic()
-        response = client.chat.completions.create(model=model, messages=messages, max_tokens=max_tokens)
-        usage = response.usage
-        span.set_attributes({"gen_ai.response.model": response.model,
-                             "gen_ai.usage.input_tokens": usage.prompt_tokens,
-                             "gen_ai.usage.output_tokens": usage.completion_tokens})
-        duration.record(time.monotonic() - start, labels)
-        input_usage.add(usage.prompt_tokens, {**labels, "gen_ai.token.modality": "text"})
-        output_usage.add(usage.completion_tokens, {**labels, "gen_ai.token.modality": "text"})
-        joules = estimate_joules(model, pool, usage.prompt_tokens, usage.completion_tokens)
-        if joules is not None:                       # None when no fitted coefficients exist
-            energy.add(joules, {**labels, "example.energy.method": "estimated"})
-        return response
+1. Build a small set of labels: operation, provider, requested model, your hardware pool, region and feature.
+2. Start a client span named after the operation and model, with the output cap as an attribute.
+3. Note the start time, make the call with an explicit output cap, and read the token usage from the response.
+4. Put the served model and the input and output token counts on the span.
+5. Record the duration, and add the input and output tokens to their counters with the labels and a text modality.
+6. If you have fitted coefficients for that model and pool, estimate joules from the token counts and add them to the
+   energy counter with a method label of "estimated"; otherwise record no energy at all.
 
-with task("ticket-tagger", feature="support-tagging") as t:   # one span and outcome per user task
-    reply = chat(client, "small-model", messages, provider="...", pool="cpu-pool-a",
-                 region="...", feature="support-tagging", max_tokens=OUTPUT_CAP)
-    if passes_schema_check(reply):
-        t["outcome"] = "success"
-```
+Around each user task, open one span and outcome record (for example a ticket-tagging task): make the calls, check the
+result (for example against a schema), and set the outcome to success only when the check passes.
 
-Record errors too: set the span status and `error.type`, record duration, and re-raise. The `task` context manager
+Record errors too: set the span status and the error type, record duration, and re-raise. The task wrapper
 increments a task counter labelled with the outcome, defaulting to failure.
 
 Energy per successful task over a day, in PromQL:
@@ -137,7 +121,7 @@ sum(increase(example_inference_energy_joules_total[1d]))
 - **Budget:** from a measured baseline, tightened when a change earns headroom.
 - **Alerts:** sustained rise over baseline; jumps in model or tool calls per agent run; idle share in a GPU pool;
   reconciliation failures.
-- **Gate changes** in CI with token or energy budgets (see [ci-energy-tests.md](ci-energy-tests.md)).
+- **Gate changes** in CI with token or energy budgets (see [CI energy tests](ci-energy-tests.md)).
 - **Watch the total** on the same dashboard to see rebound.
 
 ## Agents and distributed traces
@@ -151,7 +135,7 @@ Count retries and cache hits explicitly (*How to build AI energy observability*)
 
 Multiply energy by grid carbon intensity for the region and hour at query time, keeping energy as the primary
 figure; carbon depends on the grid, energy on your code. Store intensity as a gauge per region and join on
-`cloud.region`. For reporting figures, hand over to the measure-ai-energy skill.
+the cloud region attribute. For reporting figures, hand over to the measure-ai-energy skill.
 
 ## Privacy and retention
 

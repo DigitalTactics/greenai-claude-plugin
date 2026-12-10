@@ -18,7 +18,7 @@ Each entry gives its builder id, level (starter, standard, leading; higher level
 types it applies to: `api`, `saas`, `custom`, `hosting`, `hardware`, or `all`. Scored questions also give the
 suggested weight and, where the builder has one, an optional pass/fail minimum. The full marking guide for each question
 is on the builder page (Green AI Guide: *AI procurement criteria builder*); the common scale is in
-[evaluating-answers.md](evaluating-answers.md).
+[evaluating answers](evaluating-answers.md).
 
 ## Minimum requirements (pass/fail)
 

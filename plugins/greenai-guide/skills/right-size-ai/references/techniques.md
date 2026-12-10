@@ -1,6 +1,6 @@
 # Techniques: routing, caching, batching, reasoning, output, context, agents, triggers
 
-Read this when applying a technique from the SKILL.md checklist and you need how to do it, when it fits and what can
+Read this when applying a technique from the skill's checklist and you need how to do it, when it fits and what can
 go wrong. Every technique is judged by cost, tokens or energy per successful task.
 
 ## Contents

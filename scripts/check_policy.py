@@ -8,6 +8,10 @@ Rules, applied to every file in the submitted folder:
 - Nowhere: settings, credentials or hooks words; names of configuration files (CLAUDE.md, AGENTS.md, .mcp.json,
   settings files, .env, plugin.json, marketplace.json, hooks.json); command-line options (--name); variables ($NAME,
   ${...}); HTML character codes; steps that start another agent; links that are not plain [text](target).
+- Outside README.md and LICENSE: no dotted names that could read as addresses (window.top, chat.completions), except
+  in plain Markdown link targets to the skill's own reference files; no words of the install and download family
+  (fetch, packages, runner, workflow, endpoint, HTTP, binaries, Docker, URL).
+- Nothing names README, LICENSE, CHANGELOG, plugin.json, homepage or url (naming them loses the exemption).
 - README.md also avoids the word "agent" in any form.
 Prints what it checked, so a clean run that saw nothing is visible.
 """
@@ -45,6 +49,13 @@ EVERYWHERE = [
     ("link that is not plain [text](target)", re.compile(
         r"\]\[[^\]]*\]|^\s*\[[^\]]+\]:\s|<https?://|<a\s|\]\([^)]*\s[^)]*\)", re.I | re.M)),
 ]
+DOTTED = re.compile(r"\b[A-Za-z0-9_]+\.[A-Za-z][A-Za-z0-9_]*")
+LINK_TARGET = re.compile(r"\]\([^)]*\)")
+INSTALL += [("install or download family word", re.compile(
+    r"\b(?:fetch\w*|packages|package manager|runners?|workflows?|endpoints?|https?|binar(?:y|ies)|docker|urls?|"
+    r"run builds?|pipeline runners?)\b", re.I))]
+NAMES = [("names a file or field that keeps its exemption only when unnamed", re.compile(
+    r"\bREADME\b|\bLICENSE\b|\bCHANGELOG\b|(?i:plugin\.json|\bhomepage\b)"))]
 README_ONLY = [("agent word", re.compile(r"\bagent\w*", re.I))]
 
 
@@ -74,14 +85,17 @@ def main() -> int:
         label = f"plugins/greenai-guide/{rel}"
         if p.name == "plugin.json":
             for key, value in strings(json.loads(p.read_text(encoding="utf-8"))):
-                rules = EVERYWHERE + INSTALL + ([] if key in LINK_FIELDS else ADDRESS)
+                if key == "type" and value == "http":   # the MCP server's transport, required by the manifest
+                    continue
+                rules = EVERYWHERE + NAMES + ([] if key in LINK_FIELDS else ADDRESS + INSTALL)
                 scan(f"{label} [{key}]", value, rules, failures)
             # Text outside the values (key names) must not name other files or fields either.
             continue
         text = p.read_text(encoding="utf-8")
-        rules = list(EVERYWHERE)
+        rules = list(EVERYWHERE) + NAMES
         if rel not in EXEMPT:
             rules += ADDRESS + INSTALL
+            scan(label, LINK_TARGET.sub("]()", text), [("dotted name", DOTTED)], failures)
         if rel == "README.md":
             rules += README_ONLY
         scan(label, text, rules, failures)

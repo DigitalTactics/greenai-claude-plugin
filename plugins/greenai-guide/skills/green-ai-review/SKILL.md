@@ -10,7 +10,7 @@ allowed-tools: Read, Grep, Glob, LS
 
 Review this project's use of AI models and report where it does more work than the task needs. Scope: the path or focus the user gave with the command (such as a folder, "agent loops" or "prompts"), otherwise the whole repository.
 
-**Do not change any file.** This is a review. Do not edit, write, delete, run builds, add packages or call AI APIs. If the user asks for fixes after the report, make them then, one finding at a time, and say what changed.
+**Do not change any file.** This is a review. Do not edit, write or delete files, do not run anything, and do not call AI APIs. If the user asks for fixes after the report, make them then, one finding at a time, and say what changed.
 
 Green AI here means good engineering: the same or better result with fewer model calls, fewer tokens and smaller models. Frame suggestions as quality and cost improvements, not sacrifice.
 
@@ -18,13 +18,13 @@ Green AI here means good engineering: the same or better result with fewer model
 
 Use Glob and Grep. Look for:
 
-- **SDKs and clients:** `anthropic`, `@anthropic-ai/sdk`, `openai`, `google.genai`, `@google/genai`, `vertexai`, `bedrock`, `AzureOpenAI`, `ChatCompletionsClient` (Azure AI inference), `mistralai`, `cohere`, `litellm`, `langchain`, `llama_index`, `transformers`, `sentence_transformers`, `vllm`, `ollama`, `llama.cpp`, `onnxruntime`, `diffusers`.
-- **Call sites:** `messages.create`, `chat.completions.create`, `responses.create`, `generate_content`, `invoke(`, `embed`, `pipeline(`, HTTP calls to model endpoints.
+- **SDKs and clients:** `anthropic`, `@anthropic-ai/sdk`, `openai`, `google-genai`, `@google/genai`, `vertexai`, `bedrock`, `AzureOpenAI`, `ChatCompletionsClient` (Azure AI inference), `mistralai`, `cohere`, `litellm`, `langchain`, `llama_index`, `transformers`, `sentence_transformers`, `vllm`, `ollama`, `llama_cpp`, `onnxruntime`, `diffusers`.
+- **Call sites:** create calls on messages, chat completions or responses (search for `create(`), `generate_content`, `invoke(`, `embed`, `pipeline(`, direct web requests to model services.
 - **Parameters:** model names, `max_tokens` / `max_output_tokens`, `thinking`, `reasoning`, `reasoning_effort`, `effort`, `budget_tokens`, `temperature`, `n=`, `stream`, retries and timeouts.
 - **Context building:** conversation history, system prompts, retrieved documents, tool definitions, files read into prompts.
 - **Loops and agents:** `while` / `for` loops around model calls, agent frameworks, tool-calling loops, `max_iterations` / `max_steps` / `recursion_limit`.
 - **Reuse:** prompt caching (`cache_control`), response caches, embedding stores, batch APIs (`batches`, `batch`), queues.
-- **Where it runs:** cloud region and location values (`region`, `location`, region environment variables), GPU instance types, Docker images with CUDA, scheduled jobs and CI steps that call models.
+- **Where it runs:** cloud region and location values (`region`, `location`, region environment variables), GPU instance types, container images with CUDA, scheduled jobs and CI steps that call models.
 
 If you find no AI use, say so plainly and stop.
 
@@ -73,7 +73,7 @@ Use this structure. Keep it concise and concrete.
 ### Findings
 | # | Priority | Finding | Evidence | Suggestion | Read more |
 |---|---|---|---|---|---|
-| 1 | High | ... | `src/x.py:42` | concrete change | link |
+| 1 | High | ... | `src/app:42` | concrete change | link |
 
 ### Questions for the team
 Things the code does not show (traffic, region, quality targets, who uses a feature).
@@ -90,7 +90,7 @@ For the governance side (policy, buying, measurement and reporting), leaders and
 
 Rules for the report:
 
-- Link each suggestion to the Green AI Guide page named in the table above, or to a better page for an unusual finding. Look each page up with the Green AI Guide MCP tools (`search_guides` or `answer_how_do_i`, argument `query`), which return each page's URL, and put that URL in the Read more column. Never write a URL from memory or invent one. If the tools are not available, give the page title instead.
+- Link each suggestion to the Green AI Guide page named in the table above, or to a better page for an unusual finding. Look each page up with the Green AI Guide MCP tools (`search_guides` or `answer_how_do_i`, argument `query`), which return a link for each page, and put that link in the Read more column. Never write a link from memory or invent one. If the tools are not available, give the page title instead.
 - **Never invent figures.** Describe savings qualitatively ("removes one model call per request", "cuts the prompt to the last few turns"). Quote a number only if it is stated on a Green AI Guide page you cite, with its qualifier.
 - Name specific code changes (a parameter, a cache key, a step limit), not general advice.
 - Do not recommend changing provider or model family unless the evidence supports it; prefer the smallest change that removes waste.

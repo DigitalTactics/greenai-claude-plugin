@@ -1,7 +1,6 @@
 ---
 name: right-size-ai
 description: Chooses the smallest adequate approach when designing, building or using AI, working down a ladder from no AI, rules or classical machine learning to a small or task-specific model, routing, a large model and agents, then trimming with caching, batching, output limits, shorter context, sparing use of reasoning modes and bounded agent loops. Use when someone asks "do I need an LLM for this", "which model should I use", "is a small model good enough", "set up model routing", "cache LLM calls", "should I use thinking mode", "my agent uses too many tokens", "on-device or cloud" or "RAG or fine-tuning". Judges options per successful task and warns about rebound. Not for code-level efficiency or GPU serving (energy-efficient-ai-code), energy or carbon estimates (measure-ai-energy), or supplier contracts (green-ai-procurement).
-license: CC-BY-4.0
 metadata:
   claude-ai-description: "Choose the smallest adequate AI approach: no AI, classical ML, small model, routing, caching, batching, fewer tokens. Use when picking a model or cutting AI calls."
 ---
@@ -16,24 +15,24 @@ engineering: smaller and simpler is usually faster, cheaper, more predictable an
 - Never invent, round or combine figures. Quote numbers exactly as the Green AI Guide page or the primary source
   states them, with the same qualifier ("up to", "about", "in some tests").
 - Cite the source next to every figure. Give ranges with their assumptions (model, input length, hardware, study).
-- If the Green AI Guide MCP tools are available (`answer_how_do_i`, `search_guides`), call one to fetch the current
+- If the Green AI Guide MCP tools are available (`answer_how_do_i`, `search_guides`), call one to read the current
   page text before quoting a figure. Otherwise cite the page by title and quote only what this skill states.
 - To give the reader a link to a Green AI Guide page, look the page up with the Green AI Guide MCP tools
-  (`search_guides` or `answer_how_do_i`, argument `query`), which return each page's URL, and cite that URL. Never
-  write a URL from memory or invent one. Without the tools, cite the page by its title.
+  (`search_guides` or `answer_how_do_i`, argument `query`), which return a link for each page, and cite that link.
+  Never write a link from memory or invent one. Without the tools, cite the page by its title.
 - When the user's own measurements exist, prefer them over any published figure.
 - In answers, every quoted figure or comparison (including "orders of magnitude") names who found it and carries
   its own link in the same sentence. Do not let one link at the end of a paragraph stand for several claims.
 
-## Workflow
+## Steps
 
 - **Pin down the task.** One sentence: input type, output type, how often it runs, who checks the result, and
    what a wrong answer costs. Ask if any of these are unknown and matter.
 - **Climb the decision ladder from the bottom** and stop at the first rung that passes the quality bar. Summary
-   below; full tests and examples in [references/decision-ladder.md](references/decision-ladder.md).
+   below; full tests and examples in [decision ladder](references/decision-ladder.md).
 - **Define "good enough" before testing.** Write the pass mark on real tasks first (see "Is it good enough?").
 - **Trim what remains** with the techniques checklist below; details, when to use each and trade-offs are in
-   [references/techniques.md](references/techniques.md).
+   [techniques](references/techniques.md).
 - **Evaluate per successful task**, including retries, escalations and human fixes.
 - **Decide what happens to the saving** (rebound check), record the choice and set a review date.
 
@@ -93,7 +92,7 @@ hardest in agents and long chains, where one failure derails later steps.
 
 ## Techniques checklist
 
-Apply what fits; see [references/techniques.md](references/techniques.md) for how, when and the trade-offs.
+Apply what fits; see [techniques](references/techniques.md) for how, when and the trade-offs.
 
 - [ ] **Routing or cascade:** small model first, escalate on a failed check or low confidence; routing lives in
       the system, not in a drop-down for users. Log escalation rates.
