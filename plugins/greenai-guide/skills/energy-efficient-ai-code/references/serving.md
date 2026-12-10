@@ -8,11 +8,11 @@ sizes, not just latency.
 ## Order of work
 
 - **Smallest model that meets the bar.** Confirm this before tuning the server
-  ([cut the energy of serving a model](https://greenai.guide/how-do-i/cut-the-energy-of-serving-a-model/)).
+  (*How do I cut the energy of serving a model in production?*).
 - **An inference engine with continuous batching.** An accelerator serving one request at a time is underused but
   still drawing power. Kwon and colleagues reported that vLLM, with paged key-value cache management, gave 2 to 4
   times the throughput of earlier systems at the same latency
-  ([cut the energy of serving a model](https://greenai.guide/how-do-i/cut-the-energy-of-serving-a-model/)).
+  (*How do I cut the energy of serving a model in production?*).
 - **Half precision or a tested quantised build** (below).
 - **Optimised code paths:** efficient attention kernels (SDPA, FlashAttention), a static KV cache with compilation
   where the library supports it. These are often available but off by default. Warm up compiled models before
@@ -29,11 +29,11 @@ Fewer bits per weight means less memory, often fewer or smaller GPUs, and often 
 - Check for a ready-quantised release first (GGUF for llama.cpp, and others); otherwise quantise with a method your
   library supports, starting at 8 bits, then try 4 bits if quality holds and you need more memory. Calibration-based
   methods tend to preserve quality better at 4 bits
-  ([quantise a model](https://greenai.guide/how-do-i/quantise-a-model/)).
+  (*How do I quantise a model?*).
 - Dettmers and colleagues showed with LLM.int8() that 8-bit inference can cut the memory needed by half while
   retaining full-precision performance, for models up to 175 billion parameters; UNESCO and University College
   London report that compression such as quantisation can save up to 44% of energy
-  ([quantise a model](https://greenai.guide/how-do-i/quantise-a-model/)).
+  (*How do I quantise a model?*).
 - Not always faster: if a workload is not limited by GPU memory, quantisation can add latency through the extra
   quantise and dequantise steps. On CPUs, gains depend on integer dot-product instructions.
 - Run the quantised and original models on the same evaluation set; measure energy and latency per request at the
@@ -44,7 +44,7 @@ Fewer bits per weight means less memory, often fewer or smaller GPUs, and often 
 A small draft model from the same family proposes several tokens; the large model checks them in one pass and keeps
 those it agrees with. Output is the same as the large model alone. Leviathan, Kalman and Matias showed a 2 to 3
 times speed-up on T5-XXL with identical outputs
-([use speculative decoding](https://greenai.guide/how-do-i/use-speculative-decoding/)).
+(Green AI Guide: *How do I speed up a large model with speculative decoding?*).
 
 - Faster is not automatically greener: two models now run, and the large one does extra checking. The saving
   depends on acceptance rate, batch size and hardware. Measure energy per request directly.
@@ -58,7 +58,7 @@ applies.
 ## Idle GPUs and notebooks
 
 An idle GPU still draws power and ties up hardware that took energy to make
-([stop GPUs sitting idle](https://greenai.guide/how-do-i/stop-gpus-sitting-idle/)).
+(Green AI Guide: *How do I stop GPUs and notebooks sitting idle?*).
 
 - Make on-demand the default: pipelines and training jobs start resources when triggered and release them when done.
 - Auto-shutdown on notebooks and dev GPUs after a set idle period; they are the most commonly forgotten users.
@@ -74,7 +74,7 @@ regardless of traffic.
 
 ## Training and fine-tuning (when the code trains)
 
-Briefly, from [efficient AI training and inference](https://greenai.guide/practice/efficient-training-and-inference/):
+Briefly, from *Efficient AI training and inference*:
 reuse a pre-trained model and fine-tune adapters (LoRA, QLoRA) before training from scratch; use retrieval for facts
 that change; test pruning, quantisation or distillation against the quality bar; use mixed precision; checkpoint
 long jobs (including optimiser state) so they can pause and resume against a carbon-intensity forecast; record

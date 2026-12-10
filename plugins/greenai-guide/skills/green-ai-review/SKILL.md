@@ -1,6 +1,6 @@
 ---
 name: green-ai-review
-description: Reviews how the current project uses AI models (model choice, repeated or redundant calls, prompt and context size, caching, batching, reasoning settings, agent loops, hosting region) and reports prioritised, concrete suggestions with links to greenai.guide. Read-only unless the user asks for changes.
+description: Reviews how the current project uses AI models (model choice, repeated or redundant calls, prompt and context size, caching, batching, reasoning options, agent loops, hosting region) and reports prioritised, concrete suggestions with links to Green AI Guide. Read-only unless the user asks for changes.
 argument-hint: "[path or focus, optional]"
 disable-model-invocation: true
 allowed-tools: Read, Grep, Glob, LS
@@ -8,9 +8,9 @@ allowed-tools: Read, Grep, Glob, LS
 
 # Green AI review
 
-Review this project's use of AI models and report where it does more work than the task needs. Scope: `$ARGUMENTS` if given (a path or a focus such as "agents" or "prompts"), otherwise the whole repository.
+Review this project's use of AI models and report where it does more work than the task needs. Scope: the path or focus the user gave with the command (such as a folder, "agent loops" or "prompts"), otherwise the whole repository.
 
-**Do not change any file.** This is a review. Do not edit, write, delete, run builds, install packages or call AI APIs. If the user asks for fixes after the report, make them then, one finding at a time, and say what changed.
+**Do not change any file.** This is a review. Do not edit, write, delete, run builds, add packages or call AI APIs. If the user asks for fixes after the report, make them then, one finding at a time, and say what changed.
 
 Green AI here means good engineering: the same or better result with fewer model calls, fewer tokens and smaller models. Frame suggestions as quality and cost improvements, not sacrifice.
 
@@ -18,13 +18,13 @@ Green AI here means good engineering: the same or better result with fewer model
 
 Use Glob and Grep. Look for:
 
-- **SDKs and clients:** `anthropic`, `@anthropic-ai/sdk`, `openai`, `google.genai`, `@google/genai`, `vertexai`, `bedrock`, `azure.ai`, `mistralai`, `cohere`, `litellm`, `langchain`, `llama_index`, `transformers`, `sentence_transformers`, `vllm`, `ollama`, `llama.cpp`, `onnxruntime`, `diffusers`.
+- **SDKs and clients:** `anthropic`, `@anthropic-ai/sdk`, `openai`, `google.genai`, `@google/genai`, `vertexai`, `bedrock`, `AzureOpenAI`, `ChatCompletionsClient` (Azure AI inference), `mistralai`, `cohere`, `litellm`, `langchain`, `llama_index`, `transformers`, `sentence_transformers`, `vllm`, `ollama`, `llama.cpp`, `onnxruntime`, `diffusers`.
 - **Call sites:** `messages.create`, `chat.completions.create`, `responses.create`, `generate_content`, `invoke(`, `embed`, `pipeline(`, HTTP calls to model endpoints.
-- **Settings:** model names, `max_tokens` / `max_output_tokens`, `thinking`, `reasoning`, `reasoning_effort`, `effort`, `budget_tokens`, `temperature`, `n=`, `stream`, retries and timeouts.
+- **Parameters:** model names, `max_tokens` / `max_output_tokens`, `thinking`, `reasoning`, `reasoning_effort`, `effort`, `budget_tokens`, `temperature`, `n=`, `stream`, retries and timeouts.
 - **Context building:** conversation history, system prompts, retrieved documents, tool definitions, files read into prompts.
 - **Loops and agents:** `while` / `for` loops around model calls, agent frameworks, tool-calling loops, `max_iterations` / `max_steps` / `recursion_limit`.
 - **Reuse:** prompt caching (`cache_control`), response caches, embedding stores, batch APIs (`batches`, `batch`), queues.
-- **Where it runs:** cloud region and location settings (`region`, `location`, `AWS_REGION`), GPU instance types, Docker images with CUDA, scheduled jobs and CI steps that call models.
+- **Where it runs:** cloud region and location values (`region`, `location`, region environment variables), GPU instance types, Docker images with CUDA, scheduled jobs and CI steps that call models.
 
 If you find no AI use, say so plainly and stop.
 
@@ -32,22 +32,22 @@ If you find no AI use, say so plainly and stop.
 
 For every call site, ask the questions below. Record evidence as `path:line`.
 
-| Area | What to look for | greenai.guide page |
+| Area | What to look for | Green AI Guide page |
 |---|---|---|
-| Need for AI | Model used for work plain code, a rule, a lookup or a small classifier could do (parsing, validation, routing, formatting, fixed answers) | [Decide if I need AI for a task](https://greenai.guide/how-do-i/decide-if-i-need-ai-for-a-task/) |
-| Model choice | Largest model used for every request; no evaluation showing a smaller one fails | [Choose a smaller AI model](https://greenai.guide/how-do-i/choose-a-smaller-ai-model/) |
-| Routing | One model for mixed easy and hard requests | [Set up model routing](https://greenai.guide/how-do-i/set-up-model-routing/) |
-| Repeated calls | Same prompt sent again for the same input; calls inside loops that could be one call; regenerate-on-error without changing anything | [Cache LLM calls](https://greenai.guide/how-do-i/cache-llm-calls/) |
-| Batching | Many independent, non-urgent calls made one at a time | [Batch AI requests](https://greenai.guide/how-do-i/batch-ai-requests/) |
-| Context size | Whole conversation or whole documents resent each turn; large unchanging system prompts with no prompt caching; unused tool definitions | [Stop resending the whole conversation](https://greenai.guide/how-do-i/stop-resending-the-whole-conversation/) |
-| Output size | No output limit; verbose formats requested when a short structured answer would do | [Limit how much an LLM writes](https://greenai.guide/how-do-i/limit-how-much-an-llm-writes/) |
-| Reasoning | Extended thinking or high effort switched on for every request, including simple ones | [Use reasoning modes only when needed](https://greenai.guide/how-do-i/use-reasoning-modes-only-when-needed/) |
-| Agent loops | No step limit, no token or cost budget, no stop condition, tools that return far more text than needed | [Stop AI agents wasting tokens](https://greenai.guide/how-do-i/stop-ai-agents-wasting-tokens/) |
-| Needless runs | Features that call a model on every page load, keystroke or record whether or not anyone uses the result | [Design AI features that don't run needlessly](https://greenai.guide/how-do-i/design-ai-features-that-dont-run-needlessly/) |
-| Retrieval | Embeddings recomputed for unchanged content; too many chunks stuffed into every prompt | [Make vector search and RAG more efficient](https://greenai.guide/how-do-i/make-vector-search-and-rag-more-efficient/) |
-| Self-hosted inference | GPU for small models or low traffic; no batching; idle GPUs; no quantisation considered | [CPU vs GPU inference](https://greenai.guide/engineering/cpu-vs-gpu-inference/) |
-| Hosting and timing | Region chosen with no regard to grid carbon intensity; flexible batch jobs run at fixed times | [Pick a low-carbon cloud region](https://greenai.guide/how-do-i/pick-a-low-carbon-cloud-region/) |
-| Measurement | No logging of model, tokens, calls and outcome per request, so nobody can see the cost per task | [Track AI energy per task](https://greenai.guide/how-do-i/track-ai-energy-per-task/) |
+| Need for AI | Model used for work plain code, a rule, a lookup or a small classifier could do (parsing, validation, routing, formatting, fixed answers) | *How do I decide whether I need AI for a task at all?* |
+| Model choice | Largest model used for every request; no evaluation showing a smaller one fails | *How do I choose a smaller AI model?* |
+| Routing | One model for mixed easy and hard requests | *How do I route requests to smaller models?* |
+| Repeated calls | Same prompt sent again for the same input; calls inside loops that could be one call; regenerate-on-error without changing anything | *How do I use caching to cut the energy of LLM calls?* |
+| Batching | Many independent, non-urgent calls made one at a time | *How do I batch AI requests to save energy?* |
+| Context size | Whole conversation or whole documents resent each turn; large unchanging system prompts with no prompt caching; unused tool definitions | *How do I stop my chatbot resending the whole conversation?* |
+| Output size | No output limit; verbose formats requested when a short structured answer would do | *How do I limit how much an LLM writes?* |
+| Reasoning | Extended thinking or high effort switched on for every request, including simple ones | *How do I know when to use an AI "thinking" or reasoning mode?* |
+| Agent loops | No step limit, no token or cost budget, no stop condition, tools that return far more text than needed | *How do I stop AI agents wasting tokens?* |
+| Needless runs | Features that call a model on every page load, keystroke or record whether or not anyone uses the result | *How do I design AI features so they don't run when nobody needs them?* |
+| Retrieval | Embeddings recomputed for unchanged content; too many chunks stuffed into every prompt | *How do I make vector search and RAG more efficient?* |
+| Self-hosted inference | GPU for small models or low traffic; no batching; idle GPUs; no quantisation considered | *How to benchmark CPU versus GPU inference for energy* |
+| Hosting and timing | Region chosen with no regard to grid carbon intensity; flexible batch jobs run at fixed times | *How do I pick a cloud region with low carbon?* |
+| Measurement | No logging of model, tokens, calls and outcome per request, so nobody can see the cost per task | *How do I track AI energy per task rather than in total?* |
 
 Do not guess at things you cannot see. Hosting region, traffic volume and model quality are often outside the code: list them as questions for the team, not findings.
 
@@ -85,13 +85,13 @@ Good practice found (caching, limits, small models). Keep this short.
 Three to five actions in order, including how to measure the effect.
 
 For the governance side (policy, buying, measurement and reporting), leaders and decision-makers can read
-[Green AI for Leaders](https://greenai.guide/books/green-ai-for-leaders/) (ebook from [all stores](https://books2read.com/u/MG10A8)).
+*Green AI for Leaders* by Christopher Dean (Practical AI Books).
 ```
 
 Rules for the report:
 
-- Link each suggestion to the greenai.guide page in the table above (or another page found with the greenai.guide MCP tools). If the `answer_how_do_i` or `search_guides` tools are available, use them (argument `query`) to find the best page for an unusual finding.
-- **Never invent figures.** Describe savings qualitatively ("removes one model call per request", "cuts the prompt to the last few turns"). Quote a number only if it is stated on a greenai.guide page you link, with its qualifier.
+- Link each suggestion to the Green AI Guide page named in the table above, or to a better page for an unusual finding. Look each page up with the Green AI Guide MCP tools (`search_guides` or `answer_how_do_i`, argument `query`), which return each page's URL, and put that URL in the Read more column. Never write a URL from memory or invent one. If the tools are not available, give the page title instead.
+- **Never invent figures.** Describe savings qualitatively ("removes one model call per request", "cuts the prompt to the last few turns"). Quote a number only if it is stated on a Green AI Guide page you cite, with its qualifier.
 - Name specific code changes (a parameter, a cache key, a step limit), not general advice.
 - Do not recommend changing provider or model family unless the evidence supports it; prefer the smallest change that removes waste.
 - End by offering to make specific fixes. Make none until the user says which.

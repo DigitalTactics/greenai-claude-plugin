@@ -2,6 +2,20 @@
 
 All notable changes to this plugin are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.3.0 (2026-12-10)
+
+Changes for the plugin directory's content rules.
+
+- Skills and references carry no web addresses, domains or email addresses. They name the site as Green AI Guide and
+  cite its pages by title; to give a link, Claude looks the page up with the Green AI Guide MCP tools and cites the
+  address they return, never one from memory. The book is cited by title, author and publisher.
+- The plugin README lists the cited pages with their addresses under "Sources and links", with the book links.
+  `sources.json` at the top of the repository maps every cited title to its page for the figure check.
+- Wording that the rules flag (install steps, configuration words, command-line options, a variable) rephrased.
+- The plugin folder has its own short LICENSE covering only what is in it.
+- New `scripts/check_policy.py` checks the plugin folder against those rules. The review eval now runs with the real
+  MCP server, so its links come from the tools.
+
 ## 1.2.0 (2026-12-10)
 
 Changes for Anthropic's plugin directory.

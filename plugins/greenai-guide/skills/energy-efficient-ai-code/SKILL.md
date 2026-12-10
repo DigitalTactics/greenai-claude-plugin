@@ -1,6 +1,6 @@
 ---
 name: energy-efficient-ai-code
-description: Applies greenai.guide's Green AI engineering practice to code that calls or runs AI models. Use when writing, refactoring or reviewing code that calls an LLM or model API, builds an agent loop, RAG pipeline, router or cascade, caches model responses, or serves a self-hosted model; when asked to make AI code more energy-efficient, cut tokens or model calls, choose CPU or GPU inference, quantise, batch, use speculative decoding or stop GPUs sitting idle; when adding token budgets or energy regression tests to CI; or when instrumenting tokens, calls, model and outcome to track energy per successful task. Includes a code review checklist and short code sketches. Not for deciding which model or approach a product should use in the first place (use right-size-ai), for estimating or reporting energy, carbon or water figures (use measure-ai-energy), or for supplier questions when buying AI (use green-ai-procurement).
+description: Applies Green AI Guide's Green AI engineering practice to code that calls or runs AI models. Use when writing, refactoring or reviewing code that calls an LLM or model API, builds an agent loop, RAG pipeline, router or cascade, caches model responses, or serves a self-hosted model; when asked to make AI code more energy-efficient, cut tokens or model calls, choose CPU or GPU inference, quantise, batch, use speculative decoding or stop GPUs sitting idle; when adding token budgets or energy regression tests to CI; or when instrumenting tokens, calls, model and outcome to track energy per successful task. Includes a code review checklist and short code sketches. Not for deciding which model or approach a product should use in the first place (use right-size-ai), for estimating or reporting energy, carbon or water figures (use measure-ai-energy), or for supplier questions when buying AI (use green-ai-procurement).
 license: CC-BY-4.0
 metadata:
   claude-ai-description: "Write and review code that calls or runs AI models efficiently: green AI design patterns, CPU or GPU inference, CI energy tests, observability."
@@ -17,22 +17,25 @@ belongs to right-size-ai; producing energy or carbon figures for a report belong
 
 ## Ground rules
 
-- **Never invent figures.** Quote a number only as a greenai.guide page or its primary source states it, with the
-  same qualifier, and link the page. Give ranges with their assumptions (model, input length, hardware, boundary).
+- **Never invent figures.** Quote a number only as a Green AI Guide page or its primary source states it, with the
+  same qualifier, and cite the page. Give ranges with their assumptions (model, input length, hardware, boundary).
   If you cannot source it, leave it out and say the team should measure.
 - **Cost and speed are not energy.** Many published results (routers, cascades, batch APIs) are cost or throughput
   results. Say so when you cite them, and recommend measuring energy directly.
 - **Count per successful task.** Retries, escalations, failed gates and wrong cached answers all cost energy and
   deliver nothing. A change that saves tokens on the first call but causes a retry has saved nothing.
 - **Quality first.** Every efficiency change needs an evaluation set or test that proves quality held.
-- **If the greenai.guide MCP tools are available**, call `answer_how_do_i` or `search_guides` to fetch the current
-  page text before quoting a figure; otherwise link the page.
+- **If the Green AI Guide MCP tools are available**, call `answer_how_do_i` or `search_guides` to fetch the current
+  page text before quoting a figure; otherwise cite the page by title.
+- **Links come from the tools.** To give the reader a link to a Green AI Guide page, look the page up with the Green AI Guide MCP tools
+  (`search_guides` or `answer_how_do_i`, argument `query`), which return each page's URL, and cite that URL. Never
+  write a URL from memory or invent one. Without the tools, cite the page by its title.
 
 ## Writing new AI-calling code
 
 Build the request path in layers, cheapest first. A request that ends at an early layer never reaches the later,
-dearer ones ([design patterns](https://greenai.guide/engineering/design-patterns/),
-[orchestration engine](https://greenai.guide/engineering/orchestration-engine/)).
+dearer ones (*A catalogue of green AI design patterns*,
+*How to build an energy-aware AI orchestration engine*).
 
 - **Deterministic first.** Parsers, lookups, regular expressions, database queries and existing APIs answer what
   they can; the model is called only when all of them decline.
@@ -155,29 +158,29 @@ Use only where they help a decision, with the link:
 
 - Energy rises with tokens: Epoch AI estimated in early 2025 that a typical ChatGPT query on GPT-4o uses about
   0.3 Wh, rising to about 2.5 Wh with a 10,000-token input; Epoch calls these estimates relatively pessimistic
-  ([design patterns](https://greenai.guide/engineering/design-patterns/)).
+  (*A catalogue of green AI design patterns*).
 - Agents multiply work: Anthropic reported its agents typically used about four times the tokens of chat
   interactions, and multi-agent systems about fifteen times
-  ([design patterns](https://greenai.guide/engineering/design-patterns/)).
+  (*A catalogue of green AI design patterns*).
 - Reasoning is expensive: Hugging Face's AI Energy Score team found reasoning models used, on average, 30 times more
   energy than models without reasoning on its leaderboard tasks
-  ([design patterns](https://greenai.guide/engineering/design-patterns/)).
+  (*A catalogue of green AI design patterns*).
 - AI-written code is not automatically efficient: EnergyBench found prompt changes could make generated code up to
   91.9% more energy-efficient, but often at the cost of correctness
-  ([get AI to write energy-efficient code](https://greenai.guide/how-do-i/get-ai-to-write-energy-efficient-code/)).
+  (*How do I get AI to write energy-efficient code?*).
 
-## Further reading on greenai.guide
+## Further reading on Green AI Guide
 
-- [A catalogue of green AI design patterns](https://greenai.guide/engineering/design-patterns/)
-- [How to build an energy-aware AI orchestration engine](https://greenai.guide/engineering/orchestration-engine/)
-- [How to benchmark CPU versus GPU inference for energy](https://greenai.guide/engineering/cpu-vs-gpu-inference/)
-- [How to add energy-efficiency testing to CI/CD](https://greenai.guide/engineering/ci-energy-testing/)
-- [How to build AI energy observability](https://greenai.guide/engineering/energy-observability/)
-- [How to calculate the energy payback of AI-optimised code](https://greenai.guide/engineering/energy-payback/)
-- [Efficient AI training and inference](https://greenai.guide/practice/efficient-training-and-inference/)
-- [How do I cut the energy of serving a model in production?](https://greenai.guide/how-do-i/cut-the-energy-of-serving-a-model/)
-- [How do I track AI energy per task rather than in total?](https://greenai.guide/how-do-i/track-ai-energy-per-task/)
+- *A catalogue of green AI design patterns*
+- *How to build an energy-aware AI orchestration engine*
+- *How to benchmark CPU versus GPU inference for energy*
+- *How to add energy-efficiency testing to CI/CD*
+- *How to build AI energy observability*
+- *How to calculate the energy payback of AI-optimised code*
+- *Efficient AI training and inference*
+- *How do I cut the energy of serving a model in production?*
+- *How do I track AI energy per task rather than in total?*
 
 ## Further reading for leaders
 
-For managers and decision-makers, the book [*Green AI for Leaders*](https://greenai.guide/books/green-ai-for-leaders/) by Christopher Dean (Practical AI Books, 2026) covers the decisions around this code, in plain English and without code, in the chapters "Right-sized AI: models, routing and reuse" and "Where AI runs: hosting, the grid and the edge" (ebook from [all stores](https://books2read.com/u/MG10A8)).
+For managers and decision-makers, the book *Green AI for Leaders* by Christopher Dean (Practical AI Books, 2026) covers the decisions around this code, in plain English and without code, in the chapters "Right-sized AI: models, routing and reuse" and "Where AI runs: hosting, the grid and the edge".

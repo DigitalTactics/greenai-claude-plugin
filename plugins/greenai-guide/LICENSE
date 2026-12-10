@@ -1,9 +1,9 @@
 greenai-guide Claude plugin
 Copyright (c) 2026 Digital Tactics Ltd
 
-This repository contains two kinds of material under two licences.
+This plugin contains two kinds of material under two licences.
 
-1. Code and manifests (scripts/, evals/, .claude-plugin/ and plugins/greenai-guide/.claude-plugin/): MIT License
+1. The plugin manifest: MIT License
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -23,7 +23,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-2. Text (plugins/greenai-guide/skills/, the README files, CHANGELOG.md): Creative Commons Attribution 4.0
+2. The text (the skills and the README): Creative Commons Attribution 4.0
 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
 
 The skill text draws on greenai.guide, whose text is published under CC BY 4.0

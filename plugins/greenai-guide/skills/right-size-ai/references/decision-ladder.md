@@ -38,7 +38,7 @@ numerical method (optimiser, regression, solver) do it reliably?
 Prefer this rung when the answer must be exact, reproducible or auditable. Common mistakes: using a chatbot as a
 search engine and checking the facts anyway; asking a model to do arithmetic; defaulting to AI out of habit for
 daily repeated tasks. The W3C Web Sustainability Guidelines ask teams to evaluate the need for AI before
-implementing it ([greenai.guide](https://greenai.guide/how-do-i/decide-if-i-need-ai-for-a-task/)).
+implementing it (Green AI Guide: *How do I decide whether I need AI for a task at all?*).
 
 ## Rung: classical machine learning
 
@@ -55,7 +55,7 @@ Test: are the inputs structured data or short labelled text, and is the output a
 Build the baseline first; without it nobody can tell whether an LLM adds anything. If an LLM is used to label data,
 use it once to create labels and then train a small model. Compare on latency, energy per prediction and how easy
 errors are to explain, not on accuracy alone
-([greenai.guide](https://greenai.guide/how-do-i/choose-classical-ml-instead-of-an-llm/)).
+(Green AI Guide: *How do I decide whether classic machine learning will do instead of an LLM?*).
 
 ## Rung: small or task-specific model
 
@@ -71,8 +71,8 @@ Test: is the task well defined (classify, extract, translate, transcribe, summar
   query for common tasks), compare energy as well as quality.
 - Do not judge on public benchmarks alone, and do not use a chatbot for bulk classification of thousands of items.
 
-Guide pages: [find a task-specific model](https://greenai.guide/how-do-i/find-a-task-specific-model/),
-[choose a smaller AI model](https://greenai.guide/how-do-i/choose-a-smaller-ai-model/).
+Guide pages: *How do I find a task-specific model instead of using a general chatbot?*,
+*How do I choose a smaller AI model?*.
 
 ## Rung: small by default, larger on escalation
 
@@ -93,7 +93,7 @@ text. Even here, keep prompts short, cap output, and leave reasoning modes off u
 | Translation, summarisation | A mid-sized or specialised model | High-stakes or nuanced text |
 | Open-ended reasoning, planning, hard code | A large general model | This is where it earns its cost |
 
-Source: [choose the right model for the job](https://greenai.guide/practice/choose-the-right-model/).
+Source: Green AI Guide, *Choose the right model for the job*.
 
 ## Rung: agents
 
@@ -106,7 +106,7 @@ Work down this list and stop at the first that does the job:
 
 Within any of these, use small models for simple sub-tasks such as classification, extraction and formatting, and
 keep large models for the hard reasoning. Guardrails are in [techniques.md](techniques.md#agents). Evidence:
-[agentic AI and token waste](https://greenai.guide/articles/agentic-ai-and-token-waste/).
+*Agentic AI and token waste*.
 
 ## Retrieval or fine-tuning?
 
@@ -121,7 +121,7 @@ Retrieve facts; fine-tune skills.
 
 Mistakes: retraining to add facts (every update repeats the training cost); retrieving many long passages when a
 few would do; fine-tuning a big model when a small fine-tuned one would do. Update the index incrementally,
-processing only what changed ([greenai.guide](https://greenai.guide/how-do-i/choose-between-rag-and-fine-tuning/)).
+processing only what changed (Green AI Guide: *How do I choose between retrieval and fine-tuning to save energy?*).
 
 ## Hybrid pipelines
 
@@ -130,7 +130,7 @@ Use classical, physics-based or rule-based methods for most steps and a small mo
 - a numerical model does the simulation and a small learned surrogate replaces only its most expensive part;
 - deterministic code handles parsing, validation and formatting, and a model handles only free-text judgement;
 - a model plans or chooses, and the output is assembled from a library of pre-checked components rather than
-  generated afresh each time ([orchestration over generation](https://greenai.guide/articles/orchestration-over-generation/)).
+  generated afresh each time (*Orchestration over generation*).
 
 ## Recording the decision
 

@@ -31,7 +31,7 @@ to prove the fix worked. Pattern names refer to [design-patterns.md](design-patt
 | Sign in code | Fix | Verify |
 |---|---|---|
 | Model asked to parse dates, IDs, units, extract fields from fixed formats, answer FAQ entries | Deterministic handler in front; model only when it declines | Share of requests with no model call; error rate of handler answers |
-| Model call in a page-load handler, `onChange`, message hook, or per item in a list render | Generate on explicit request, debounce, or generate once and store | Calls per active user; share of results actually opened |
+| Model call in a page-load handler, `onChange`, message handler, or per item in a list render | Generate on explicit request, debounce, or generate once and store | Calls per active user; share of results actually opened |
 | Same prompt sent repeatedly with no cache | Exact cache keyed on normalised request plus model, prompt version, document versions and permissions, with a TTL | Hit rate; stale-answer reports |
 | Cache key built from the user text alone | Add model, prompt version, retrieved document versions and permission scope | Test that a prompt or document change misses the cache |
 | Semantic cache with a hard-coded threshold and no false-hit logging | Tune on labelled pairs; log semantic hits separately | False-hit rate on a labelled sample |
@@ -49,7 +49,7 @@ to prove the fix worked. Pattern names refer to [design-patterns.md](design-patt
 
 Reasoning modes are worth flagging every time: Hugging Face's AI Energy Score team found reasoning models used, on
 average, 30 times more energy than models without reasoning on its leaderboard tasks
-([design patterns](https://greenai.guide/engineering/design-patterns/)).
+(*A catalogue of green AI design patterns*).
 
 ## Call size
 
@@ -62,7 +62,7 @@ average, 30 times more energy than models without reasoning on its leaderboard t
 | Whole files or documents pasted into the prompt | Retrieve a few short relevant passages | Input tokens per call; answer quality |
 
 Long inputs matter: Epoch AI estimated that a typical ChatGPT query on GPT-4o of about 0.3 Wh rises to about 2.5 Wh
-with a 10,000-token input ([design patterns](https://greenai.guide/engineering/design-patterns/)).
+with a 10,000-token input (*A catalogue of green AI design patterns*).
 
 ## Agents and loops
 
@@ -110,19 +110,19 @@ with a 10,000-token input ([design patterns](https://greenai.guide/engineering/d
 
 - **Do not assume generated code is efficient.** EnergyBench found prompt changes could make generated code up to
   91.9% more energy-efficient, but often at the cost of correctness; efficient but wrong is worth nothing
-  ([get AI to write energy-efficient code](https://greenai.guide/how-do-i/get-ai-to-write-energy-efficient-code/)).
+  (*How do I get AI to write energy-efficient code?*).
   Look for queries inside loops, needless copies, repeated work, whole-file loads where streaming would do.
 - **Prompt for the constraint, keep the full specification, run the tests, measure before and after** on the same
   machine. Faster is not always greener: measure energy where you can, at least runtime and memory.
 - **Check the payback before optimising.** An AI-assisted optimisation pays back only when saving per execution
   times executions over the code's life exceeds the energy of the model calls, the engineer's machine and the
-  verification runs. In greenai.guide's worked example, a hot path called five million times a day pays back in about
+  verification runs. In Green AI Guide's worked example, a hot path called five million times a day pays back in about
   1 to 40 days, while the same effort on a script that runs once a day would take decades or longer
-  ([energy payback](https://greenai.guide/engineering/energy-payback/)). Profile first, compute the ceiling on the
+  (*How to calculate the energy payback of AI-optimised code*). Profile first, compute the ceiling on the
   saving, cap the assistant session in proportion, and bank the saving by scaling down capacity.
 - **Keep the assistant's own footprint down:** focused context instead of whole repositories, a smaller model for
   routine edits, step limits on agent modes, small reviewed steps
-  ([coding assistant with a smaller footprint](https://greenai.guide/how-do-i/use-an-ai-coding-assistant-with-a-smaller-footprint/)).
+  (Green AI Guide: *How do I use an AI coding assistant without a big footprint?*).
 
 ## Reporting findings
 

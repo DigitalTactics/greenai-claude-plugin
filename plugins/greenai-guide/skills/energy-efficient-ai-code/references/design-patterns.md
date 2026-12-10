@@ -1,7 +1,7 @@
 # Green AI design patterns: catalogue summary
 
-Summary of the eighteen patterns in greenai.guide's
-[catalogue of green AI design patterns](https://greenai.guide/engineering/design-patterns/). Use it when designing
+Summary of the eighteen patterns in Green AI Guide's
+*A catalogue of green AI design patterns*. Use it when designing
 or refactoring an AI feature, or when a review finding needs a named fix. Sketches are illustrations to adapt, not
 tested library code. Every pattern is measured per successful task, including retries, escalations and cache
 mistakes.
@@ -53,7 +53,7 @@ return answer
 **Semantic cache.** Embed each request and reuse the answer of a stored request above a similarity threshold. A false
 hit returns the right answer to the wrong question; tune the threshold on a labelled sample. Regmi and Pun reported
 their semantic cache cut API calls by up to 68.8% across query categories; your traffic will differ
-([design patterns](https://greenai.guide/engineering/design-patterns/)). Measure: hit rate and false-hit rate.
+(*A catalogue of green AI design patterns*). Measure: hit rate and false-hit rate.
 
 **Generate once, reuse many.** Keep a library of vetted outputs (components, clauses, descriptions) with tests and an
 owner; search it before generating. Measure: share served from the library, defects traced to reused items.
@@ -64,13 +64,13 @@ Use the smallest model that passes the quality bar for that request, decided per
 
 **Router.** Rules or a small classifier predict difficulty and pick a tier. The router itself must be cheap. Hybrid
 LLM reported up to 40% fewer calls to the large model with no drop in response quality; that is a cost result, not
-an energy one ([design patterns](https://greenai.guide/engineering/design-patterns/)). Measure: quality per tier,
+an energy one (*A catalogue of green AI design patterns*). Measure: quality per tier,
 routing accuracy, energy per successful task.
 
 **Model cascade.** Try the small model, check with a cheap gate (schema, tests, confidence), escalate only on
 failure. Escalated requests pay twice; a tier that is too small can cost more than going straight to the large model.
 FrugalGPT reported matching GPT-4's performance with up to 98% lower cost, on its benchmark datasets at 2023 prices;
-cost, not energy ([design patterns](https://greenai.guide/engineering/design-patterns/)). Measure: escalation rate,
+cost, not energy (*A catalogue of green AI design patterns*). Measure: escalation rate,
 total tokens per successful task across all attempts.
 
 ```python
@@ -87,7 +87,7 @@ return Failure("no tier passed")
 **Reasoning on demand.** Make thinking modes a per-request choice, switched on by the router or a failed first
 attempt. Hugging Face's AI Energy Score team found the same model used between 150 and 700 times more energy with
 reasoning enabled, measuring GPU energy on the leaderboard's tasks
-([design patterns](https://greenai.guide/engineering/design-patterns/)). Measure: share of requests with reasoning
+(*A catalogue of green AI design patterns*). Measure: share of requests with reasoning
 on, quality with and without.
 
 **Right-size and quantise.** Pick the smallest model that passes, then test a quantised version. A smaller or
@@ -99,13 +99,13 @@ hardware and load before and after. See [references/serving.md](serving.md).
 **Prompt (prefix) cache.** Stable content first (system prompt, tool definitions, documents), changing part last.
 A timestamp or user name near the top breaks every hit. Anthropic prices cache reads at 0.1 times the base input
 price (less for some models), with a default lifetime of five minutes
-([design patterns](https://greenai.guide/engineering/design-patterns/)). Measure: cached input tokens as a share of
+(*A catalogue of green AI design patterns*). Measure: cached input tokens as a share of
 all input tokens, from the provider's usage fields.
 
 **Retrieval before generation.** Retrieve a few short, relevant passages instead of whole documents, codebases or
 histories; summarise or drop old turns. Use an approximate nearest-neighbour index, rerank and filter by metadata,
 re-embed only changed content, and test a small embedding model against a large one
-([make vector search and RAG more efficient](https://greenai.guide/how-do-i/make-vector-search-and-rag-more-efficient/)).
+(*How do I make vector search and RAG more efficient?*).
 Measure: input tokens per call, retrieval recall on a labelled set, answer quality.
 
 **Structured, bounded output.** Ask for JSON against a schema, set a maximum output length, validate in code. A cap
@@ -147,7 +147,7 @@ Mainly for self-hosted serving: keep accelerators busy and skip work that does n
 **Batch window.** Queue deferrable work (archive tagging, nightly summaries, evaluations, embeddings) and send it in
 batches. OpenAI's Batch API gives a 50% cost discount with a 24-hour completion window; self-hosted, vLLM improved
 throughput 2 to 4 times at the same latency compared with earlier serving systems
-([design patterns](https://greenai.guide/engineering/design-patterns/)). Measure: requests per GPU-hour or energy per
+(*A catalogue of green AI design patterns*). Measure: requests per GPU-hour or energy per
 item, before and after.
 
 **Early exit and speculative decoding.** Adaptive computation when you control the serving stack. Speed-ups are not

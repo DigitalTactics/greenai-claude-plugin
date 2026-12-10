@@ -1,6 +1,6 @@
 # Energy tests in CI
 
-From greenai.guide's [How to add energy-efficiency testing to CI/CD](https://greenai.guide/engineering/ci-energy-testing/).
+From Green AI Guide's *How to add energy-efficiency testing to CI/CD*.
 Read this when adding token budgets, energy budgets or regression gates to a pipeline, or reviewing one. A CI energy
 test answers a narrow question: did this change make a fixed workload use more or less than the code it replaces?
 It does not give a production footprint.
@@ -125,7 +125,7 @@ def compare(base, head, warn_pct, fail_pct, alpha, budget=None):
 
 Run base and head interleaved in the same job, collect tokens, calls, CPU time (`resource.getrusage(RUSAGE_CHILDREN)`
 deltas), wall time and, where readable, RAPL package energy and the NVML energy counter, then compare each metric.
-Handle RAPL counter wrap. The greenai.guide page has a complete illustrative gate script and GitHub Actions workflow.
+Handle RAPL counter wrap. The Green AI Guide page has a complete illustrative gate script and GitHub Actions workflow.
 
 ## Workflow and security
 
@@ -133,7 +133,7 @@ Handle RAPL counter wrap. The greenai.guide page has a complete illustrative gat
   (`if: github.event.pull_request.head.repo.full_name == github.repository`), prefer ephemeral runners, or on public
   projects run energy tests after merge or on a schedule.
 - Check out base and head into separate paths; run the gate script and budget from the base checkout.
-- Install gate-script dependencies into a fresh virtual environment per job.
+- Give the gate script a fresh virtual environment per job, with its dependencies pinned.
 - Post the report even when the gate fails.
 
 ## What CI cannot tell you
@@ -146,5 +146,5 @@ energy themselves: a handful of tasks per pull request, a fuller suite on a sche
 
 Before asking an AI assistant to optimise code for energy, check the change can pay back: the energy saved per
 execution times executions over the code's life must exceed the energy of the AI work, the engineer's machine and the
-verification runs ([energy payback](https://greenai.guide/engineering/energy-payback/)). Hot paths usually pay back;
+verification runs (*How to calculate the energy payback of AI-optimised code*). Hot paths usually pay back;
 rarely run code usually does not.

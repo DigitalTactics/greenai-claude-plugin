@@ -1,7 +1,7 @@
 # AI energy observability
 
-From greenai.guide's [How to build AI energy observability](https://greenai.guide/engineering/energy-observability/)
-and [How do I track AI energy per task rather than in total?](https://greenai.guide/how-do-i/track-ai-energy-per-task/).
+From Green AI Guide's *How to build AI energy observability*
+and *How do I track AI energy per task rather than in total?*.
 Read this when instrumenting model calls, agents or serving nodes, or when a feature needs an energy budget.
 
 ## Contents
@@ -63,7 +63,7 @@ and label the result *estimated*. Never ship made-up coefficients: no entry mean
 Use them for everything they cover and add your own namespaced energy metric, because they define no energy metric.
 They moved to their own repository and released v0.1.0 in November 2026; they are still at Development status, so
 pin the version you implement and expect renames
-([energy observability](https://greenai.guide/engineering/energy-observability/)). Points that matter in code:
+(*How to build AI energy observability*). Points that matter in code:
 
 - Totals come from the usage counters (`gen_ai.client.inference.usage.input_tokens` and `...output_tokens`,
   labelled by modality); the per-operation histograms show spread and should not be used for totals.
@@ -84,7 +84,7 @@ pin the version you implement and expect renames
   more than absolute power budgets.
 - **GPU exporters** (such as NVIDIA's DCGM exporter) publish an energy counter; check metric names for the version
   you deploy.
-- **Serving metrics** (for example llama.cpp's `--metrics` token counters) let you check measured node energy
+- **Serving metrics** (for example the token counters llama.cpp's server can publish) let you check measured node energy
   against server-side tokens.
 
 ## Instrumentation sketch
@@ -143,9 +143,9 @@ sum(increase(example_inference_energy_joules_total[1d]))
 ## Agents and distributed traces
 
 One trace per user-facing task, propagated across services, queues and background jobs (W3C Trace Context). One
-`invoke_agent` span per task or sub-agent, an inference span per model call, an `execute_tool` span per tool call,
+`invoke_agent` span per task or delegated task, an inference span per model call, an `execute_tool` span per tool call,
 spans for retrieval and embeddings. Roll totals up from metrics recorded on every call, not from sampled traces.
-Count retries and cache hits explicitly ([energy observability](https://greenai.guide/engineering/energy-observability/)).
+Count retries and cache hits explicitly (*How to build AI energy observability*).
 
 ## Carbon
 

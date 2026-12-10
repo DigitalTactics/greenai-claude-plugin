@@ -29,7 +29,7 @@ What: send each request to the cheapest model likely to handle it well; escalate
 | Learned router | Trained on which model did well on which request | High volume, data on past outcomes | Needs retraining when models change |
 
 The RouteLLM study reported cost reductions of more than half in some cases without lowering response quality
-([greenai.guide](https://greenai.guide/how-do-i/set-up-model-routing/)).
+(Green AI Guide: *How do I route requests to smaller models?*).
 
 Steps: build an evaluation set with a pass mark; measure how often the small model passes alone; choose a design;
 tune the threshold on the evaluation set; track cost per successful task including escalations; re-tune when either
@@ -41,7 +41,7 @@ model is not earning its place for that task.
 
 ## Caching
 
-Two layers, used together ([greenai.guide](https://greenai.guide/how-do-i/cache-llm-calls/)):
+Two layers, used together (Green AI Guide: *How do I use caching to cut the energy of LLM calls?*):
 
 - **Provider prompt caching** reuses the processed form of an identical prompt prefix. Put stable instructions and
   reference documents first and the changing question last. Anthropic's documentation prices cache reads at a
@@ -60,7 +60,7 @@ ever (set expiry to how fast the answer goes stale); not logging hit rates and i
 
 - **Live traffic on self-hosted models:** serve with an engine that supports continuous batching rather than a
   one-request-per-call loop. Kwon and colleagues reported that vLLM improved throughput 2 to 4 times at the same
-  latency compared with earlier systems ([greenai.guide](https://greenai.guide/how-do-i/batch-ai-requests/)).
+  latency compared with earlier systems (Green AI Guide: *How do I batch AI requests to save energy?*).
 - **Work that can wait** (overnight summaries, tagging an archive, scoring a dataset): queue it, process in bulk,
   use the provider's batch interface for hosted models, and run it where and when the grid is cleaner.
 
@@ -71,10 +71,10 @@ inputs; batch servers left running between jobs. Serving-level tuning belongs to
 
 Use a reasoning or "thinking" mode for multi-step maths or logic, tricky debugging and careful analysis where the
 standard answer falls short. Leave it off for facts, rewording, emails, summaries, first drafts and creative
-writing. Where a model offers an effort setting, use the lowest level that passes the tests.
+writing. Where a model offers an effort level, use the lowest level that passes the tests.
 
 In tests of open models, three models with reasoning switched on used between 150 and 700 times more energy than
-with it off ([greenai.guide](https://greenai.guide/how-do-i/use-reasoning-modes-only-when-needed/)). Commercial
+with it off (Green AI Guide: *How do I know when to use an AI "thinking" or reasoning mode?*). Commercial
 services do not publish comparable figures, so state that caveat when quoting it.
 
 Watch for: reasoning on by default because it feels smarter; apps that switch mode automatically (check and
@@ -92,7 +92,7 @@ override for simple tasks); "explain your reasoning" in a pipeline where nobody 
 - Log output tokens per feature so the wordiest features are visible.
 
 Energy grows linearly with generation length, in Delavande, Pierrard and Luccioni's measurements
-([greenai.guide](https://greenai.guide/how-do-i/limit-how-much-an-llm-writes/)).
+(Green AI Guide: *How do I limit how much an LLM writes?*).
 
 ## Context and conversation history
 
@@ -107,7 +107,7 @@ Most chat features resend the whole conversation every turn, so input grows with
 - Offer a "new topic" action that starts a clean context.
 - Log input tokens per turn.
 
-Guide: [stop resending the whole conversation](https://greenai.guide/how-do-i/stop-resending-the-whole-conversation/).
+Source: Green AI Guide, *How do I stop my chatbot resending the whole conversation?*
 
 ## Prompts
 
@@ -115,12 +115,12 @@ Short, specific, right first time: state task, audience and format in the first 
 paragraphs the task needs; give one example if the task is unusual; correct a near-miss with a short follow-up
 rather than starting again. For people using chat tools: refine rather than regenerate, and set a stopping rule for
 attempts before rethinking the brief. Guide:
-[write prompts that use less energy](https://greenai.guide/how-do-i/write-prompts-that-use-less-energy/).
+*How do I write prompts that use less energy?*.
 
 ## Agents
 
 Guardrails for every agent before production
-([greenai.guide](https://greenai.guide/how-do-i/stop-ai-agents-wasting-tokens/)):
+(Green AI Guide: *How do I stop AI agents wasting tokens?*):
 
 | Guardrail | What it does |
 |---|---|
@@ -138,12 +138,12 @@ including retries and failed runs.
 
 Waste patterns to look for: loops, over-checking every step with another model call where a simple test would do,
 context bloat, retry storms (sometimes on ever larger models) and over-delegation to many agents. Evidence:
-[agentic AI and token waste](https://greenai.guide/articles/agentic-ai-and-token-waste/).
+*Agentic AI and token waste*.
 
 ## Features that run only when needed
 
 Product decisions about when a model fires often matter more than which model it is
-([greenai.guide](https://greenai.guide/how-do-i/design-ai-features-that-dont-run-needlessly/)).
+(Green AI Guide: *How do I design AI features so they don't run when nobody needs them?*).
 
 - List every place the product calls a model and what triggers each call.
 - Make calls user-initiated (a "Summarise" button) where automatic results are often ignored.
@@ -156,7 +156,7 @@ Product decisions about when a model fires often matter more than which model it
 ## Images and video
 
 Image generation was the most energy-intensive task in Luccioni, Jernite and Strubell's 2024 study, and video
-produces many frames per clip ([greenai.guide](https://greenai.guide/practice/use-ai-efficiently/)). Sketch or
+produces many frames per clip (Green AI Guide: *Use AI efficiently: everyday habits*). Sketch or
 describe first, generate at the resolution and length needed, upscale only the one kept, reuse existing images, and
 do not generate decorative images by default.
 
@@ -165,4 +165,4 @@ do not generate decorative images by default.
 Cheaper AI tends to be used more. Report totals alongside per-task figures, budget compute, tokens or spend per team
 or service, retire freed capacity, make reinvestment a decision, and ask whether each new use is needed. The IEA
 projects data-centre electricity use to more than double between 2024 and 2030, even as each request gets cheaper
-([greenai.guide](https://greenai.guide/how-do-i/stop-efficiency-gains-being-cancelled-out/)).
+(Green AI Guide: *How do I stop AI efficiency gains being cancelled out by more use?*).

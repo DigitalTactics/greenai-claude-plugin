@@ -1,7 +1,7 @@
 # Evaluating supplier answers
 
-How to mark responses and test green claims. Based on the greenai.guide
-[AI procurement criteria builder](https://greenai.guide/tools/ai-procurement/) and the how-to pages linked below.
+How to mark responses and test green claims. Based on the Green AI Guide
+*AI procurement criteria builder* and the how-to pages linked below.
 
 ## Contents
 
@@ -15,21 +15,21 @@ How to mark responses and test green claims. Based on the greenai.guide
 ## The marking scale
 
 The builder marks every scored question on the same scale, then applies the question's own guide
-([builder](https://greenai.guide/tools/ai-procurement/)):
+(*AI procurement criteria builder*):
 
 | Mark | Meaning |
 |---|---|
-| 0 | Not answered, or the answer does not address the question ([builder](https://greenai.guide/tools/ai-procurement/)) |
-| 2 | Partly meets the need: some relevant detail, but important gaps ([builder](https://greenai.guide/tools/ai-procurement/)) |
-| 3 | Meets the need: a clear, complete answer with evidence ([builder](https://greenai.guide/tools/ai-procurement/)) |
-| 4 | Goes beyond the need: complete, evidenced and checkable, with a clear plan to improve ([builder](https://greenai.guide/tools/ai-procurement/)) |
+| 0 | Not answered, or the answer does not address the question (*AI procurement criteria builder*) |
+| 2 | Partly meets the need: some relevant detail, but important gaps (*AI procurement criteria builder*) |
+| 3 | Meets the need: a clear, complete answer with evidence (*AI procurement criteria builder*) |
+| 4 | Goes beyond the need: complete, evidenced and checkable, with a clear plan to improve (*AI procurement criteria builder*) |
 
-Weighted score is the score divided by 4, times the question's weight ([builder](https://greenai.guide/tools/ai-procurement/)). Minimum requirements and KPIs are pass/fail.
+Weighted score is the score divided by 4, times the question's weight (*AI procurement criteria builder*). Minimum requirements and KPIs are pass/fail.
 
 ## Evidence ladder: claims versus evidence
 
 Prefer figures produced by a published method, with a stated boundary, that a third party could check
-([sustainable AI procurement](https://greenai.guide/practice/sustainable-ai-procurement/)). From strongest to weakest:
+(*Sustainable AI procurement*). From strongest to weakest:
 
 - Independent evidence covering the service offered: a published benchmark result such as an AI Energy Score rating
   or MLPerf Power, a published Software Carbon Intensity (SCI) score, or third-party assurance of emissions reporting.
@@ -40,7 +40,7 @@ Prefer figures produced by a published method, with a stated boundary, that a th
 - Company-wide totals, net zero pledges, offset purchases and awards: context only, not evidence about the service.
 
 Most providers' own figures are self-reported and unverified; do not treat them as independent
-([greenai.guide](https://greenai.guide/how-do-i/know-if-an-ai-tool-is-green/)).
+(Green AI Guide: *How do I know if an AI tool is green?*).
 
 ## Checks to run on any figure
 
@@ -51,21 +51,21 @@ Most providers' own figures are self-reported and unverified; do not treat them 
 - **Which carbon basis?** Location-based (the grid where the electricity was used) and market-based (after contracts
   and certificates) can differ greatly; ask for both. The SCI specification uses location-based figures and does not let
   certificates, power purchase agreements or offsets reduce the score
-  ([greenai.guide](https://greenai.guide/how-do-i/check-whether-my-ai-runs-on-renewable-energy/)).
+  (Green AI Guide: *How do I check whether my AI runs on renewable energy?*).
 - **Which sites and period?** Site-level, annual, measured figures beat fleet averages, design values or best quarters.
 - **Compared with what?** Watch for cherry-picked baselines, and for efficiency gains presented as reductions: a lower
   figure per query says nothing about total use, which may still be rising
-  ([greenai.guide](https://greenai.guide/how-do-i/spot-greenwashing-in-ai-marketing/)).
+  (Green AI Guide: *How do I spot greenwashing in AI marketing?*).
 
 Different boundaries explain much of the spread in published figures. For example, Google reports a median Gemini text
 prompt at 0.24 Wh and explains what it counted, while Mistral AI's life-cycle assessment also counts hardware
-manufacture and water ([greenai.guide](https://greenai.guide/how-do-i/ask-an-ai-company-for-energy-figures/)); neither is wrong, but they are not like for like
-([greenai.guide](https://greenai.guide/how-do-i/know-if-an-ai-tool-is-green/)). Do not compare suppliers' figures until
+manufacture and water (Green AI Guide: *How do I ask an AI company for its energy figures?*); neither is wrong, but they are not like for like
+(Green AI Guide: *How do I know if an AI tool is green?*). Do not compare suppliers' figures until
 the boundaries match.
 
 ## Red flags by theme
 
-**Measurement and carbon** ([builder](https://greenai.guide/tools/ai-procurement/))
+**Measurement and carbon** (*AI procurement criteria builder*)
 
 - Only company-wide totals or a net zero pledge; figures with no method or boundary.
 - "We use renewable energy, so our emissions are zero."
@@ -76,18 +76,18 @@ the boundaries match.
 
 - "100% renewable" usually means certificates or contracts matched to annual totals, which do not change what the local
   grid supplies at a given hour. Ask whether supply is matched hourly, local to the grid and additional
-  ([greenai.guide](https://greenai.guide/how-do-i/check-whether-my-ai-runs-on-renewable-energy/)).
+  (Green AI Guide: *How do I check whether my AI runs on renewable energy?*).
 - "Carbon neutral" usually relies on offsets. Offsets and certificates are not energy figures.
 - One company-wide claim assumed to apply to the region the buyer's work runs in.
 
 **Hosting, PUE and water**
 
 - Design PUE or best-site PUE presented as typical; a partial PUE for one hall presented as the site's; a fleet average
-  presented as a site figure ([builder](https://greenai.guide/tools/ai-procurement/)).
+  presented as a site figure (*AI procurement criteria builder*).
 - PUE below 1.0: PUE cannot go below 1.0. If a host counts reused heat, ask for heat reuse separately (ERE or ERF)
-  ([greenai.guide](https://greenai.guide/practice/hosting-and-data-centres/)).
+  (Green AI Guide: *Green AI hosting and data centres*).
 - For context, the Uptime Institute's 2026 survey put the average at 1.52, so a site well below the industry norm is
-  worth asking about ([greenai.guide](https://greenai.guide/how-do-i/choose-a-sustainable-data-centre-for-ai/)).
+  worth asking about (Green AI Guide: *How do I choose a sustainable data centre or host for AI?*).
   PUE also says nothing about whether servers do useful work.
 - No water figures for sites in dry regions; "water positive" claims with no site figures.
 
@@ -111,7 +111,7 @@ the boundaries match.
 
 - No named person for the environmental information; a confirmation qualified until it means nothing.
 - A carbon plan with only a pledge and no figures, or one more than two years old
-  ([builder](https://greenai.guide/tools/ai-procurement/)).
+  (*AI procurement criteria builder*).
 - Targets only for company totals or only through offsets; no dates.
 - Reporting "on request" only; usage data only as a PDF or a dashboard that cannot be exported.
 - Model changes or workload moves without notice; exit fees not set in advance.
@@ -124,7 +124,7 @@ the data-access clause lets the buyer receive account-level data in confidence. 
 when scoring bids. If the reply is vague, ask again at renewal and prefer suppliers who answer clearly.
 
 For public-sector buyers: accept equivalent evidence to any named standard (for example an environmental management
-system equivalent to ISO 14001) ([builder](https://greenai.guide/tools/ai-procurement/)).
+system equivalent to ISO 14001) (*AI procurement criteria builder*).
 
 ## Comparing suppliers fairly
 

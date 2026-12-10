@@ -15,7 +15,9 @@ cp -r plugins/greenai-guide "$STAGE/greenai-guide"
 rsync -a --exclude results evals/ "$STAGE/greenai-guide/evals/"
 cd "$STAGE/greenai-guide"
 claude plugin eval . --tag trigger no-trigger --runs "$RUNS" --ablation none --trust-plugin --no-publish
-# Edit and Write are granted so the no-edit graders test the command, not the sandbox.
-claude plugin eval . --tag review --runs "$RUNS" --ablation none --scaffold --allow-tools Edit Write --trust-plugin --no-publish
+# Edit and Write are granted so the no-edit graders test the command, not the sandbox. The real greenai.guide server
+# runs because the review links each suggestion to the page address the MCP tools return.
+claude plugin eval . --tag review --runs "$RUNS" --ablation none --scaffold --allow-real-servers --mocks off \
+  --allow-tools Edit Write "mcp__plugin_greenai-guide_greenai-guide__*" --trust-plugin --no-publish
 claude plugin eval . --tag mcp --runs "$RUNS" --ablation none --allow-real-servers --mocks off \
   --allow-tools "mcp__plugin_greenai-guide_greenai-guide__*" --trust-plugin --no-publish
