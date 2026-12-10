@@ -44,7 +44,7 @@ def add_links(text: str) -> str:
     def site(m):
         if first[0]:
             first[0] = False
-            return "[Green AI Guide](https://greenai.guide/)"
+            return f"[{m.group(0)}](https://greenai.guide/)"
         return m.group(0)
 
     for i, part in enumerate(parts):
@@ -54,10 +54,10 @@ def add_links(text: str) -> str:
         if i == 0 or first[0]:
             body = re.split(r"(^---\n.*?\n---\n)", part, maxsplit=1, flags=re.S)
             if len(body) == 3:
-                body[2] = re.sub(r"(?<!\[)Green AI Guide(?! MCP)", site, body[2], count=1)
+                body[2] = re.sub(r"(?<![\[/])(?:Green AI Guide|greenai\.guide)(?! MCP)(?!/)", site, body[2], count=1)
                 part = "".join(body)
             else:
-                part = re.sub(r"(?<!\[)Green AI Guide(?! MCP)", site, part, count=1)
+                part = re.sub(r"(?<![\[/])(?:Green AI Guide|greenai\.guide)(?! MCP)(?!/)", site, part, count=1)
         parts[i] = part
     return "".join(parts)
 

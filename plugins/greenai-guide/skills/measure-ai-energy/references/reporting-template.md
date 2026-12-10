@@ -59,13 +59,13 @@ gap is honest, a missing one misleads. Every number must come from the user's ow
 ## Sustainability report section
 
 Report AI inside the existing greenhouse gas inventory, not as a separate figure
-(Green AI Guide: *How do I report AI emissions in our sustainability report?*):
+(greenai.guide: *How do I report AI emissions in our sustainability report?*):
 
 - **Scope 2:** electricity for AI hardware you run, on both location-based and market-based methods
-  (Green AI Guide: *How do I report AI emissions in our sustainability report?*).
+  (greenai.guide: *How do I report AI emissions in our sustainability report?*).
 - **Scope 3:** cloud and hosted AI services, commonly under Category 1 (purchased goods and services) of the
   standard's 15 categories. The standard does not single out cloud, so state your choice
-  (Green AI Guide: *How do I report AI emissions in our sustainability report?*).
+  (greenai.guide: *How do I report AI emissions in our sustainability report?*).
 - **Gaps:** estimate from tokens, calls or compute hours times a published or supplier energy figure and a grid
   intensity; write down every assumption; replace with supplier data as it arrives.
 - **Intensity metric:** emissions or energy per request or per successful task, next to the total.
@@ -75,7 +75,7 @@ Report AI inside the existing greenhouse gas inventory, not as a separate figure
 Whether reporting is mandatory depends on where the company is. In the EU, the Council of the EU reports the
 Corporate Sustainability Reporting Directive was narrowed in 2026 to companies with more than 1,000 employees and
 more than €450 million net turnover; smaller firms may still be asked by customers in scope
-(Green AI Guide: *How do I report AI emissions in our sustainability report?*).
+(greenai.guide: *How do I report AI emissions in our sustainability report?*).
 
 Paragraph to adapt (fill the scope names from the bullets above):
 
@@ -92,7 +92,7 @@ separately and are not netted off. Method: [link].
 ## Research paper table
 
 Report compute and energy as results, not as a footnote, covering all runs, not only the winning one
-(Green AI Guide: *How do I report the energy use of my AI research?*).
+(greenai.guide: *How do I report the energy use of my AI research?*).
 
 ```markdown
 | Item | Value |
@@ -114,7 +114,7 @@ efficiency results, and point to the GREENER principles for group-level practice
 
 Fill the Hugging Face `co2_eq_emissions` field: emissions in grams, the source of the figure, training type
 (pre-training or fine-tuning), location and hardware
-(Green AI Guide: *How do I measure the carbon footprint of training a model?*).
+(greenai.guide: *How do I measure the carbon footprint of training a model?*).
 
 ## Short public statement
 

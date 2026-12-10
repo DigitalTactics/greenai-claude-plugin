@@ -1,6 +1,6 @@
 ---
 name: green-ai-review
-description: Reviews how the current project uses AI models (model choice, repeated or redundant calls, prompt and context size, caching, batching, reasoning options, agent loops, hosting region) and reports prioritised, concrete suggestions with links to Green AI Guide. Read-only unless the user asks for changes.
+description: Reviews how the current project uses AI models (model choice, repeated or redundant calls, prompt and context size, caching, batching, reasoning options, agent loops, hosting region) and reports prioritised, concrete suggestions with links to greenai.guide. Read-only unless the user asks for changes.
 argument-hint: "[path or focus, optional]"
 disable-model-invocation: true
 allowed-tools: Read, Grep, Glob, LS
@@ -32,7 +32,7 @@ If you find no AI use, say so plainly and stop.
 
 For every call site, ask the questions below. Record evidence as `path:line`.
 
-| Area | What to look for | Green AI Guide page |
+| Area | What to look for | greenai.guide page |
 |---|---|---|
 | Need for AI | Model used for work plain code, a rule, a lookup or a small classifier could do (parsing, validation, routing, formatting, fixed answers) | *How do I decide whether I need AI for a task at all?* |
 | Model choice | Largest model used for every request; no evaluation showing a smaller one fails | *How do I choose a smaller AI model?* |
@@ -90,8 +90,8 @@ For the governance side (policy, buying, measurement and reporting), leaders and
 
 Rules for the report:
 
-- Link each suggestion to the Green AI Guide page named in the table above, or to a better page for an unusual finding. Look each page up with the Green AI Guide MCP tools (`search_guides` or `answer_how_do_i`, argument `query`), which return a link for each page, and put that link in the Read more column. Never write a link from memory or invent one. If the tools are not available, give the page title instead.
-- **Never invent figures.** Describe savings qualitatively ("removes one model call per request", "cuts the prompt to the last few turns"). Quote a number only if it is stated on a Green AI Guide page you cite, with its qualifier.
+- Link each suggestion to the greenai.guide page named in the table above, or to a better page for an unusual finding. Look each page up with the greenai.guide MCP tools (`search_guides` or `answer_how_do_i`, argument `query`), which return a link for each page, and put that link in the Read more column. Never write a link from memory or invent one. If the tools are not available, give the page title instead.
+- **Never invent figures.** Describe savings qualitatively ("removes one model call per request", "cuts the prompt to the last few turns"). Quote a number only if it is stated on a greenai.guide page you cite, with its qualifier.
 - Name specific code changes (a parameter, a cache key, a step limit), not general advice.
 - Do not recommend changing provider or model family unless the evidence supports it; prefer the smallest change that removes waste.
 - End by offering to make specific fixes. Make none until the user says which.

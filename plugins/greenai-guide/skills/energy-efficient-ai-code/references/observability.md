@@ -1,6 +1,6 @@
 # AI energy observability
 
-From Green AI Guide's *How to build AI energy observability*
+From greenai.guide's *How to build AI energy observability*
 and *How do I track AI energy per task rather than in total?*.
 Read this when instrumenting model calls, agents or serving nodes, or when a feature needs an energy budget.
 

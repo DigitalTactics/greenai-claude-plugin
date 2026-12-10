@@ -1,6 +1,6 @@
 # CPU versus GPU inference: deciding by measurement
 
-From Green AI Guide's *How to benchmark CPU versus GPU inference for energy*.
+From greenai.guide's *How to benchmark CPU versus GPU inference for energy*.
 Read this when someone asks whether to serve a model on CPUs or GPUs, or wants to compare hardware or runtimes for
 energy. Neither is greener by default: decide on energy per successful request at the traffic levels the service
 actually sees.
@@ -27,7 +27,7 @@ more slowly.
 for a CPU within the latency target. Fernandez and colleagues found that applying suitable inference optimisations
 could cut total energy by up to 73% from unoptimised baselines, with gains depending heavily on workload shape,
 software stack and hardware; they also found FLOP-based estimates significantly underestimate real energy
-(Green AI Guide: *How to benchmark CPU versus GPU inference for energy*). So benchmark the GPU with the
+(greenai.guide: *How to benchmark CPU versus GPU inference for energy*). So benchmark the GPU with the
 serving features you would actually use, and measure rather than calculate.
 
 None of this proves a CPU will win for a given service; it tells you when the test is worth running.
@@ -72,7 +72,7 @@ Check software meters against a whole-node reading once per platform.
 - **GPU: NVML.** Prefer `nvmlDeviceGetTotalEnergyConsumption` (millijoules since driver reload, Volta or newer).
   Sampled power (`nvmlDeviceGetPowerUsage`) is a fallback: Yang and colleagues found that on A100 and H100 GPUs
   `nvidia-smi` sampled only about 25% of the runtime for power
-  (Green AI Guide: *How to benchmark CPU versus GPU inference for energy*). NVML utilisation is the share
+  (greenai.guide: *How to benchmark CPU versus GPU inference for energy*). NVML utilisation is the share
   of time any kernel ran, not how full the compute units were.
 - **Whole node:** a metering power strip or analyser at the wall, or the BMC (`ipmitool dcmi power reading`),
   sampled every few seconds over long windows. Cooling and other data-centre overhead sit outside even this; apply
@@ -124,5 +124,5 @@ meters and boundary (CPU package plus DRAM plus GPU, or whole node at the wall; 
 results; mean and range across repeats and whether software meters were checked against the wall. Say whether
 embodied carbon of new hardware is in or out of scope.
 
-The Green AI Guide page includes a full illustrative benchmark script (RAPL, NVML and BMC meters, Poisson load,
+The greenai.guide page includes a full illustrative benchmark script (RAPL, NVML and BMC meters, Poisson load,
 per-level JSON output) to adapt.

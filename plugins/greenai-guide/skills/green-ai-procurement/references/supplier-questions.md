@@ -1,6 +1,6 @@
 # Supplier questions, requirements and KPIs
 
-All criteria come from the Green AI Guide *AI procurement criteria builder*.
+All criteria come from the greenai.guide *AI procurement criteria builder*.
 Wording is the builder's, sometimes shortened. Replace "[unit]" with the buyer's functional unit. Do not strengthen
 the wording or add obligations.
 
@@ -17,7 +17,7 @@ the wording or add obligations.
 Each entry gives its builder id, level (starter, standard, leading; higher levels include lower ones) and the buying
 types it applies to: `api`, `saas`, `custom`, `hosting`, `hardware`, or `all`. Scored questions also give the
 suggested weight and, where the builder has one, an optional pass/fail minimum. The full marking guide for each question
-is on the builder page (Green AI Guide: *AI procurement criteria builder*); the common scale is in
+is on the builder page (greenai.guide: *AI procurement criteria builder*); the common scale is in
 [evaluating answers](evaluating-answers.md).
 
 ## Minimum requirements (pass/fail)

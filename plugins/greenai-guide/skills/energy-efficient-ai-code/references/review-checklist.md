@@ -116,13 +116,13 @@ with a 10,000-token input (*A catalogue of green AI design patterns*).
   machine. Faster is not always greener: measure energy where you can, at least runtime and memory.
 - **Check the payback before optimising.** An AI-assisted optimisation pays back only when saving per execution
   times executions over the code's life exceeds the energy of the model calls, the engineer's machine and the
-  verification runs. In Green AI Guide's worked example, a hot path called five million times a day pays back in about
+  verification runs. In greenai.guide's worked example, a hot path called five million times a day pays back in about
   1 to 40 days, while the same effort on a script that runs once a day would take decades or longer
   (*How to calculate the energy payback of AI-optimised code*). Profile first, compute the ceiling on the
   saving, cap the assistant session in proportion, and bank the saving by scaling down capacity.
 - **Keep the assistant's own footprint down:** focused context instead of whole repositories, a smaller model for
   routine edits, step limits on agent modes, small reviewed steps
-  (Green AI Guide: *How do I use an AI coding assistant without a big footprint?*).
+  (greenai.guide: *How do I use an AI coding assistant without a big footprint?*).
 
 ## Reporting findings
 

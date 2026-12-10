@@ -1,6 +1,6 @@
 ---
 name: energy-efficient-ai-code
-description: Applies Green AI Guide's Green AI engineering practice to code that calls or runs AI models. Use when writing, refactoring or reviewing code that calls an LLM or model API, builds an agent loop, RAG pipeline, router or cascade, caches model responses, or serves a self-hosted model; when asked to make AI code more energy-efficient, cut tokens or model calls, choose CPU or GPU inference, quantise, batch, use speculative decoding or stop GPUs sitting idle; when adding token budgets or energy regression tests to CI; or when instrumenting tokens, calls, model and outcome to track energy per successful task. Includes a code review checklist and short code sketches. Not for deciding which model or approach a product should use in the first place (use right-size-ai), for estimating or reporting energy, carbon or water figures (use measure-ai-energy), or for supplier questions when buying AI (use green-ai-procurement).
+description: Applies greenai.guide's Green AI engineering practice to code that calls or runs AI models. Use when writing, refactoring or reviewing code that calls an LLM or model API, builds an agent loop, RAG pipeline, router or cascade, caches model responses, or serves a self-hosted model; when asked to make AI code more energy-efficient, cut tokens or model calls, choose CPU or GPU inference, quantise, batch, use speculative decoding or stop GPUs sitting idle; when adding token budgets or energy regression tests to CI; or when instrumenting tokens, calls, model and outcome to track energy per successful task. Includes a code review checklist and short code sketches. Not for deciding which model or approach a product should use in the first place (use right-size-ai), for estimating or reporting energy, carbon or water figures (use measure-ai-energy), or for supplier questions when buying AI (use green-ai-procurement).
 metadata:
   claude-ai-description: "Write and review code that calls or runs AI models efficiently: green AI design patterns, CPU or GPU inference, CI energy tests, observability."
 ---
@@ -16,7 +16,7 @@ belongs to right-size-ai; producing energy or carbon figures for a report belong
 
 ## Ground rules
 
-- **Never invent figures.** Quote a number only as a Green AI Guide page or its primary source states it, with the
+- **Never invent figures.** Quote a number only as a greenai.guide page or its primary source states it, with the
   same qualifier, and cite the page. Give ranges with their assumptions (model, input length, hardware, boundary).
   If you cannot source it, leave it out and say the team should measure.
 - **Cost and speed are not energy.** Many published results (routers, cascades, batch APIs) are cost or throughput
@@ -24,9 +24,9 @@ belongs to right-size-ai; producing energy or carbon figures for a report belong
 - **Count per successful task.** Retries, escalations, failed gates and wrong cached answers all cost energy and
   deliver nothing. A change that saves tokens on the first call but causes a retry has saved nothing.
 - **Quality first.** Every efficiency change needs an evaluation set or test that proves quality held.
-- **If the Green AI Guide MCP tools are available**, call `answer_how_do_i` or `search_guides` to read the current
+- **If the greenai.guide MCP tools are available**, call `answer_how_do_i` or `search_guides` to read the current
   page text before quoting a figure; otherwise cite the page by title.
-- **Links come from the tools.** To give the reader a link to a Green AI Guide page, look the page up with the Green AI Guide MCP tools
+- **Links come from the tools.** To give the reader a link to a greenai.guide page, look the page up with the greenai.guide MCP tools
   (`search_guides` or `answer_how_do_i`, argument `query`), which return a link for each page, and cite that link.
   Never write a link from memory or invent one. Without the tools, cite the page by its title.
 
@@ -171,7 +171,7 @@ Use only where they help a decision, with the link:
   91.9% more energy-efficient, but often at the cost of correctness
   (*How do I get AI to write energy-efficient code?*).
 
-## Further reading on Green AI Guide
+## Further reading on greenai.guide
 
 - *A catalogue of green AI design patterns*
 - *How to build an energy-aware AI orchestration engine*

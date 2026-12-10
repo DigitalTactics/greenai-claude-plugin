@@ -1,8 +1,8 @@
 ---
 name: green-ai-procurement
-description: "Writes the environmental part of an AI purchase: picks criteria proportionate to what is being bought, drafts supplier questions with marking guides, suggests contract clauses and optional reporting KPIs, and explains how to judge supplier answers (evidence versus claims, red flags). Based on the Green AI Guide AI procurement criteria builder. Use when someone is buying, renewing or tendering for an AI API or model service, SaaS with AI features, custom AI development or consultancy, GPU hosting or cloud capacity, or AI hardware, or asks things like 'what should I ask AI vendors about sustainability', 'green AI tender questions', 'RFP sustainability criteria for AI', 'contract clause for AI energy reporting', 'how do I score supplier answers' or 'is this supplier's carbon neutral claim credible'. Not for estimating your own AI footprint (use measure-ai-energy) or choosing which model to build with (use right-size-ai)."
+description: "Writes the environmental part of an AI purchase: picks criteria proportionate to what is being bought, drafts supplier questions with marking guides, suggests contract clauses and optional reporting KPIs, and explains how to judge supplier answers (evidence versus claims, red flags). Based on the greenai.guide AI procurement criteria builder. Use when someone is buying, renewing or tendering for an AI API or model service, SaaS with AI features, custom AI development or consultancy, GPU hosting or cloud capacity, or AI hardware, or asks things like 'what should I ask AI vendors about sustainability', 'green AI tender questions', 'RFP sustainability criteria for AI', 'contract clause for AI energy reporting', 'how do I score supplier answers' or 'is this supplier's carbon neutral claim credible'. Not for estimating your own AI footprint (use measure-ai-energy) or choosing which model to build with (use right-size-ai)."
 metadata:
-  claude-ai-description: "Supplier questions, scoring and contract clauses for buying AI with green criteria, from the Green AI Guide AI procurement criteria builder."
+  claude-ai-description: "Supplier questions, scoring and contract clauses for buying AI with green criteria, from the greenai.guide AI procurement criteria builder."
 ---
 
 # Green AI procurement
@@ -12,7 +12,7 @@ conversation. Most of an organisation's AI footprint sits with its suppliers, an
 influence. Asking about energy is also a way of asking whether a service is well engineered: less computation
 usually means lower cost and faster responses too.
 
-Everything here follows the Green AI Guide *AI procurement criteria builder*
+Everything here follows the greenai.guide *AI procurement criteria builder*
 and the *Sustainable AI procurement* guide. Keep the wording
 of questions and clauses faithful to those sources: you may shorten or adapt them to the purchase, but never strengthen
 a claim, add a legal obligation that is not there, or invent a threshold.
@@ -20,12 +20,12 @@ a claim, add a legal obligation that is not there, or invent a threshold.
 ## Ground rules
 
 - **Never invent figures.** Do not supply benchmark values, "typical" energy per request or target percentages of
-  your own. If the user wants a number, cite Green AI Guide or the primary source it names, give ranges with their
+  your own. If the user wants a number, cite greenai.guide or the primary source it names, give ranges with their
   assumptions and boundary, and say when no reliable figure exists.
-- **If the Green AI Guide MCP tools are available** (`answer_how_do_i`, `search_guides`), call them to read the current
+- **If the greenai.guide MCP tools are available** (`answer_how_do_i`, `search_guides`), call them to read the current
   page text before quoting any figure or rule; otherwise cite the page by title. Use `find_products` or `find_consultants`
   only if the user asks for suppliers or advisers.
-- **Links come from the tools.** To give the reader a link to a Green AI Guide page, look the page up with the Green AI Guide MCP tools
+- **Links come from the tools.** To give the reader a link to a greenai.guide page, look the page up with the greenai.guide MCP tools
   (`search_guides` or `answer_how_do_i`, argument `query`), which return a link for each page, and cite that link.
   Never write a link from memory or invent one. Without the tools, cite the page by its title.
 - **Not legal advice.** Say once, plainly, that the criteria are a starting point, not legal advice, and that the
@@ -120,7 +120,7 @@ totals, net zero pledges and offsets as context, not evidence about the service.
 For a ready-made pack (tender annex, supplier response form and evaluation sheet, as Word-compatible HTML, Markdown
 or CSV), send the user to the *AI procurement criteria builder*. It runs
 in the browser and sends nothing anywhere. The criteria are free to copy and adapt under the site's licence, with a
-credit to Green AI Guide.
+credit to greenai.guide.
 
 ## Output format
 
@@ -155,7 +155,7 @@ For a renewal or a quick check, compress this into a short list of questions the
 - [evaluating answers](references/evaluating-answers.md): read when marking responses or testing a
   supplier's green claim.
 
-## Further reading on Green AI Guide
+## Further reading on greenai.guide
 
 - *AI procurement criteria builder*
 - *Sustainable AI procurement*

@@ -38,7 +38,7 @@ numerical method (optimiser, regression, solver) do it reliably?
 Prefer this rung when the answer must be exact, reproducible or auditable. Common mistakes: using a chatbot as a
 search engine and checking the facts anyway; asking a model to do arithmetic; defaulting to AI out of habit for
 daily repeated tasks. The W3C Web Sustainability Guidelines ask teams to evaluate the need for AI before
-implementing it (Green AI Guide: *How do I decide whether I need AI for a task at all?*).
+implementing it (greenai.guide: *How do I decide whether I need AI for a task at all?*).
 
 ## Rung: classical machine learning
 
@@ -55,7 +55,7 @@ Test: are the inputs structured data or short labelled text, and is the output a
 Build the baseline first; without it nobody can tell whether an LLM adds anything. If an LLM is used to label data,
 use it once to create labels and then train a small model. Compare on latency, energy per prediction and how easy
 errors are to explain, not on accuracy alone
-(Green AI Guide: *How do I decide whether classic machine learning will do instead of an LLM?*).
+(greenai.guide: *How do I decide whether classic machine learning will do instead of an LLM?*).
 
 ## Rung: small or task-specific model
 
@@ -93,7 +93,7 @@ text. Even here, keep prompts short, cap output, and leave reasoning modes off u
 | Translation, summarisation | A mid-sized or specialised model | High-stakes or nuanced text |
 | Open-ended reasoning, planning, hard code | A large general model | This is where it earns its cost |
 
-Source: Green AI Guide, *Choose the right model for the job*.
+Source: greenai.guide, *Choose the right model for the job*.
 
 ## Rung: agents
 
@@ -121,7 +121,7 @@ Retrieve facts; fine-tune skills.
 
 Mistakes: retraining to add facts (every update repeats the training cost); retrieving many long passages when a
 few would do; fine-tuning a big model when a small fine-tuned one would do. Update the index incrementally,
-processing only what changed (Green AI Guide: *How do I choose between retrieval and fine-tuning to save energy?*).
+processing only what changed (greenai.guide: *How do I choose between retrieval and fine-tuning to save energy?*).
 
 ## Hybrid pipelines
 
