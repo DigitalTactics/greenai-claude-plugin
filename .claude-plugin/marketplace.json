@@ -1,0 +1,17 @@
+{
+  "name": "greenai-guide",
+  "description": "Green AI skills, review command and MCP server from greenai.guide",
+  "owner": {
+    "name": "Digital Tactics Ltd",
+    "url": "https://greenai.guide/"
+  },
+  "plugins": [
+    {
+      "name": "greenai",
+      "source": "./",
+      "description": "Green AI practice from greenai.guide: right-size AI, write energy-efficient AI code, measure and report AI energy honestly, buy AI with green criteria, and review a project's AI use.",
+      "category": "development",
+      "tags": ["green-ai", "sustainability", "energy", "mcp"]
+    }
+  ]
+}

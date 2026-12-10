@@ -1,0 +1,23 @@
+{
+  "name": "greenai",
+  "version": "1.0.0",
+  "description": "Green AI practice from greenai.guide: skills for right-sizing AI, energy-efficient AI code, honest energy and carbon measurement and green AI procurement, a /green-ai-review command, and the greenai.guide MCP server.",
+  "author": {
+    "name": "Digital Tactics Ltd",
+    "url": "https://greenai.guide/"
+  },
+  "homepage": "https://greenai.guide/for-ai-agents/",
+  "repository": "https://github.com/DigitalTactics/greenai-claude-plugin",
+  "license": "MIT",
+  "keywords": [
+    "green-ai",
+    "sustainability",
+    "energy",
+    "carbon",
+    "llm",
+    "procurement",
+    "mcp",
+    "agent-skills"
+  ],
+  "privacyPolicyUrl": "https://greenai.guide/privacy/"
+}
