@@ -73,43 +73,17 @@ loosen RAPL permissions on shared or multi-tenant machines.
 
 ## A sketch
 
-A benchmark command runs one representative task and prints its token usage as a JSON last line (names are
-placeholders for your code):
-
-```python
-from json import dumps
-from myapp_support import summarise_ticket
-
-with open(TICKET_FIXTURE) as f:
-    result = summarise_ticket("".join(f))
-usage = result["usage"]                   # as reported by your model client
-print(dumps({"tokens": usage["input_tokens"] + usage["output_tokens"],
-             "calls": result["model_calls"]}))
-```
-
-A budget file lives on the target branch:
-
-```json
-{
-  "repeats": "REPEATS",
-  "warn_pct": "WARN_PCT",
-  "fail_pct": "FAIL_PCT",
-  "alpha": "ALPHA",
-  "benchmarks": {
-    "summarise-ticket": {"cmd": "BENCHMARK_COMMAND", "max_tokens": "TOKEN_BUDGET"}
-  }
-}
-```
-
-(Replace the placeholder strings with numbers tuned to your CI machine's measured noise.)
+A benchmark command runs one representative task (for example, summarising a fixed test ticket) and prints one
+line of JSON as its last output: total tokens in and out, and the number of model calls, as reported by your model
+client. A budget file on the target branch lists, for each benchmark, its command and its token budget, plus the number
+of repeats and the warn and fail thresholds as percentages and a significance level, all tuned to your CI machine's
+measured noise.
 
 The comparison at the heart of the gate script:
 
 ```python
-from statistics import median
-
 def compare(base, head, warn_pct, fail_pct, alpha, budget=None):
-    base_median, head_median = median(base), median(head)
+    base_median, head_median = median(base), median(head)   # median from your statistics library
     ratio = head_median / base_median if base_median else float("inf")
     p_value = one_sided_mann_whitney(head, base)   # SciPy's Mann-Whitney U test: is head larger?
     if budget is not None and head_median > budget:
@@ -130,8 +104,8 @@ Handle RAPL counter wrap. The Green AI Guide page has a complete illustrative ga
 - Self-hosted CI machines should almost never run untrusted code: skip pull requests from forks (where the head
   repository is not the base repository), prefer short-lived machines, or on public projects run energy tests after
   merge or on a schedule.
-- Check out base and head into separate paths; run the gate script and budget from the base checkout.
-- Give the gate script a fresh virtual environment per job, with its dependencies pinned.
+- Keep base and head in separate working copies; take the gate script and budget from the base branch.
+- Give the gate script a clean environment for each job, with pinned versions.
 - Post the report even when the gate fails.
 
 ## What CI cannot tell you

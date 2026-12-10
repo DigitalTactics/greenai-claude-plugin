@@ -2,6 +2,15 @@
 
 All notable changes to this plugin are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.3.2 (2026-12-10)
+
+Last changes for the plugin directory's content rules.
+
+- The review command describes the model clients and frameworks it looks for by name, without package names.
+- The CI energy tests reference describes the benchmark command and budget file in prose; the comparison sketch has no
+  imports; the job security notes avoid checkout and environment set-up wording.
+- The licence file has no web addresses or domain names.
+
 ## 1.3.1 (2026-12-10)
 
 More changes for the plugin directory's content rules.

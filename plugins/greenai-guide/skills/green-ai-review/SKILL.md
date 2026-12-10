@@ -18,7 +18,7 @@ Green AI here means good engineering: the same or better result with fewer model
 
 Use Glob and Grep. Look for:
 
-- **SDKs and clients:** `anthropic`, `@anthropic-ai/sdk`, `openai`, `google-genai`, `@google/genai`, `vertexai`, `bedrock`, `AzureOpenAI`, `ChatCompletionsClient` (Azure AI inference), `mistralai`, `cohere`, `litellm`, `langchain`, `llama_index`, `transformers`, `sentence_transformers`, `vllm`, `ollama`, `llama_cpp`, `onnxruntime`, `diffusers`.
+- **Model clients and frameworks:** client libraries for model providers (Anthropic, OpenAI, Google Gemini and Vertex AI, Amazon Bedrock, Azure OpenAI, Mistral, Cohere), gateways and orchestration frameworks (LiteLLM, LangChain, LlamaIndex) and local model runtimes (Hugging Face Transformers and Sentence Transformers, vLLM, Ollama, llama-cpp, ONNX Runtime, Diffusers). Search the source for their names.
 - **Call sites:** create calls on messages, chat completions or responses (search for `create(`), `generate_content`, `invoke(`, `embed`, `pipeline(`, direct web requests to model services.
 - **Parameters:** model names, `max_tokens` / `max_output_tokens`, `thinking`, `reasoning`, `reasoning_effort`, `effort`, `budget_tokens`, `temperature`, `n=`, `stream`, retries and timeouts.
 - **Context building:** conversation history, system prompts, retrieved documents, tool definitions, files read into prompts.
