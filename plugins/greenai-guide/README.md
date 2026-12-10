@@ -33,6 +33,9 @@ In a Claude Code session:
 /plugin install greenai-guide@greenai-guide
 ```
 
+It is also in Claude's directories: the [greenai-guide plugin](https://claude.ai/customize/plugins/id/04f78c0a-322c-42ad-955c-4a08b450bbdd%40anthropic-plugin-directory?via=directory)
+and the [Green AI Guide connector](https://claude.ai/directory/green-ai-guide) (the MCP server on its own).
+
 Restart Claude Code afterwards. The skills load when a request matches them (for example "which model should I use for
 this?" or "how much energy does this feature use?"); you can also call them as `/greenai-guide:right-size-ai` and so on.
 Run the review with `/green-ai-review` (or `/greenai-guide:green-ai-review`), optionally followed by a path or a focus
