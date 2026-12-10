@@ -83,6 +83,9 @@ Good practice found (caching, limits, small models). Keep this short.
 
 ### Next steps
 Three to five actions in order, including how to measure the effect.
+
+For the governance side (policy, buying, measurement and reporting), leaders and decision-makers can read
+[Green AI for Leaders](https://greenai.guide/books/green-ai-for-leaders/) (ebook from [all stores](https://books2read.com/u/MG10A8)).
 ```
 
 Rules for the report:

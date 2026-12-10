@@ -175,3 +175,7 @@ When recommending, give:
 - [Agentic AI and token waste](https://greenai.guide/articles/agentic-ai-and-token-waste/)
 - [How do I design AI features so they don't run when nobody needs them?](https://greenai.guide/how-do-i/design-ai-features-that-dont-run-needlessly/)
 - [How do I stop AI efficiency gains being cancelled out by more use?](https://greenai.guide/how-do-i/stop-efficiency-gains-being-cancelled-out/)
+
+## Further reading for leaders
+
+For managers and decision-makers, the book [*Green AI for Leaders*](https://greenai.guide/books/green-ai-for-leaders/) by Christopher Dean (Practical AI Books, 2026) covers deciding when AI earns its place and choosing the smallest model that will do, in plain English, in the chapters "Use AI where it earns its place", "Right-sized AI: models, routing and reuse" and "Why efficiency is not enough" (ebook from [all stores](https://books2read.com/u/MG10A8)).

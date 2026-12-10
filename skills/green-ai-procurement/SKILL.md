@@ -165,3 +165,7 @@ For a renewal or a quick check, compress this into a short list of questions the
 - [How do I spot greenwashing in AI marketing?](https://greenai.guide/how-do-i/spot-greenwashing-in-ai-marketing/)
 - [Green AI KPIs and OKRs: examples to measure and improve](https://greenai.guide/practice/green-ai-kpis-and-okrs/)
 - [Honest green claims about AI](https://greenai.guide/practice/honest-green-claims/)
+
+## Further reading for leaders
+
+For managers and decision-makers, the book [*Green AI for Leaders*](https://greenai.guide/books/green-ai-for-leaders/) by Christopher Dean (Practical AI Books, 2026) covers buying AI with green criteria, in plain English, in the chapter "Buying AI" and the "Supplier questions for tenders" (with contract clauses) in its back matter (ebook from [all stores](https://books2read.com/u/MG10A8)).

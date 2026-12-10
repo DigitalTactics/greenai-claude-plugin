@@ -170,3 +170,7 @@ Run this before any figure is published or quoted to a customer:
 - [How do I calculate a Software Carbon Intensity score for an AI feature?](https://greenai.guide/how-do-i/calculate-an-sci-score-for-an-ai-feature/)
 - [How do I report AI emissions in our sustainability report?](https://greenai.guide/how-do-i/report-ai-emissions-in-a-sustainability-report/)
 - [How do I check a claim about AI's energy use?](https://greenai.guide/how-do-i/check-a-claim-about-ai-energy-use/)
+
+## Further reading for leaders
+
+For managers and decision-makers, the book [*Green AI for Leaders*](https://greenai.guide/books/green-ai-for-leaders/) by Christopher Dean (Practical AI Books, 2026) covers measuring and reporting AI energy and carbon, in plain English, in the chapters "Measuring what matters", "Policy, reporting and honest claims" and "Joules per answer: leading the change" (ebook from [all stores](https://books2read.com/u/MG10A8)).

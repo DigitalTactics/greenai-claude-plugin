@@ -2,6 +2,15 @@
 
 All notable changes to this plugin are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.1.0 (2026-12-10)
+
+- Skills: each of the four skills ends with "Further reading for leaders", pointing to the matching chapters of the
+  book [*Green AI for Leaders*](https://greenai.guide/books/green-ai-for-leaders/) by Christopher Dean (Practical AI Books, 2026), with the
+  ebook in [all stores](https://books2read.com/u/MG10A8).
+- `/green-ai-review`: the report ends with a line pointing leaders to the book, with both links, for the governance side.
+- README: a section on the book, and a note that new skills will be added as more of greenai.guide's green AI
+  practice can be written as skills; update the marketplace (`/plugin marketplace update greenai-guide`) to get them.
+
 ## 1.0.0 (2026-12-10)
 
 First release.

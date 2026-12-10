@@ -177,3 +177,7 @@ Use only where they help a decision, with the link:
 - [Efficient AI training and inference](https://greenai.guide/practice/efficient-training-and-inference/)
 - [How do I cut the energy of serving a model in production?](https://greenai.guide/how-do-i/cut-the-energy-of-serving-a-model/)
 - [How do I track AI energy per task rather than in total?](https://greenai.guide/how-do-i/track-ai-energy-per-task/)
+
+## Further reading for leaders
+
+For managers and decision-makers, the book [*Green AI for Leaders*](https://greenai.guide/books/green-ai-for-leaders/) by Christopher Dean (Practical AI Books, 2026) covers the decisions around this code, in plain English and without code, in the chapters "Right-sized AI: models, routing and reuse" and "Where AI runs: hosting, the grid and the edge" (ebook from [all stores](https://books2read.com/u/MG10A8)).

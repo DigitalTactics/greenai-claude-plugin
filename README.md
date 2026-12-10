@@ -20,6 +20,9 @@ greenai.guide is an independent, plain-English information hub on green AI, supp
 Every figure in the skills is taken from a greenai.guide page, which is linked beside it, and the skills tell Claude
 never to invent figures.
 
+The plugin will be updated as more of greenai.guide's green AI practice can be written as skills, so new skills will be
+added over time. Update the marketplace (`/plugin marketplace update greenai-guide`) to pick them up.
+
 ## Install in Claude Code
 
 In a Claude Code session:
@@ -64,6 +67,19 @@ claude mcp add --transport http greenai-guide https://greenai.guide/mcp
 
 In Claude.ai or Claude Desktop, add it as a custom connector with that URL. More on the
 [for AI agents](https://greenai.guide/for-ai-agents/) page.
+
+## The book
+
+[*Green AI for Leaders: How to make the most of AI without costing the planet*](https://greenai.guide/books/green-ai-for-leaders/) by Christopher Dean (Practical AI Books,
+an imprint of Digital Tactics Ltd, first edition 2026) is a plain-English book for leaders and decision-makers, with no
+code. It covers the same ground from the leadership side: using AI where it earns its place, right-sized AI, where AI
+runs, measuring what matters, buying AI, policy, reporting and honest claims, and joules per answer. Its back matter
+has a maturity model, a checklist, supplier questions for tenders and an AI climate risk register, and the code printed
+in the book opens a reader pack on greenai.guide.
+
+The ebook is out now (ISBN 978-1-996079-01-0); the paperback, Kindle and audiobook editions are coming. See the
+[book page](https://greenai.guide/books/green-ai-for-leaders/) or get the ebook from [all stores](https://books2read.com/u/MG10A8). The
+skills point to the relevant chapters under "Further reading for leaders".
 
 ## Privacy
 
