@@ -3,7 +3,7 @@ name: green-ai-review
 description: Reviews how the current project uses AI models (model choice, repeated or redundant calls, prompt and context size, caching, batching, reasoning settings, agent loops, hosting region) and reports prioritised, concrete suggestions with links to greenai.guide. Read-only unless the user asks for changes.
 argument-hint: "[path or focus, optional]"
 disable-model-invocation: true
-allowed-tools: Read, Grep, Glob, Bash(git ls-files:*), Bash(git log:*), mcp__plugin_greenai_greenai-guide__answer_how_do_i, mcp__plugin_greenai_greenai-guide__search_guides
+allowed-tools: Read, Grep, Glob, LS
 ---
 
 # Green AI review
@@ -16,7 +16,7 @@ Green AI here means good engineering: the same or better result with fewer model
 
 ## 1. Find the AI use
 
-Use Glob and Grep (and `git ls-files` for a quick inventory). Look for:
+Use Glob and Grep. Look for:
 
 - **SDKs and clients:** `anthropic`, `@anthropic-ai/sdk`, `openai`, `google.genai`, `@google/genai`, `vertexai`, `bedrock`, `azure.ai`, `mistralai`, `cohere`, `litellm`, `langchain`, `llama_index`, `transformers`, `sentence_transformers`, `vllm`, `ollama`, `llama.cpp`, `onnxruntime`, `diffusers`.
 - **Call sites:** `messages.create`, `chat.completions.create`, `responses.create`, `generate_content`, `invoke(`, `embed`, `pipeline(`, HTTP calls to model endpoints.

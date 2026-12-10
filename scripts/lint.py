@@ -4,6 +4,9 @@
 Spec (agentskills.io/specification): name 1-64 chars of a-z 0-9 and single hyphens, equal to the folder name;
 description 1-1024 chars; only spec keys in portable skills; SKILL.md under 500 lines; references one level deep.
 House style: no em or en dashes, no hype words, UK spellings, no attribution lines, never mention the sandpit.
+Directory rules (Anthropic's plugin directory, unverified organisations): the submitted folder plugins/greenai-guide
+holds only the manifest and icon, Markdown skills, README.md and LICENSE; allowed-tools only Read, Grep, Glob, LS;
+non-image files under 500 KiB in all; no download-and-execute shell patterns anywhere.
 """
 import re
 import sys
@@ -12,6 +15,10 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
+PLUGIN = ROOT / "plugins" / "greenai-guide"
+SAFE_TOOLS = {"Read", "Grep", "Glob", "LS"}
+FIXED_FILES = {".claude-plugin/plugin.json", ".claude-plugin/icon.png", "README.md", "LICENSE"}
+PIPE_TO_SHELL = re.compile(r"(curl|wget)\b[^\n|]*\|\s*(sudo\s+)?(ba|z)?sh\b|iex\s*\(|invoke-expression", re.I)
 SPEC_KEYS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
 CLAUDE_CODE_KEYS = {"argument-hint", "disable-model-invocation", "user-invocable", "when_to_use"}
 # Skills that only make sense inside Claude Code (not zipped for Claude.ai) may use Claude Code keys.
@@ -67,7 +74,37 @@ def check_skill(d: Path, errors: list[str]) -> None:
         rlines = ref.read_text(encoding="utf-8").splitlines()
         if len(rlines) > 100 and not any("contents" in l.lower() for l in rlines[:15]):
             errors.append(f"{d.name}: references/{ref.name} is over 100 lines with no table of contents")
+    tools = fm.get("allowed-tools")
+    if tools is not None:
+        listed = {t.strip() for t in (tools.split(",") if isinstance(tools, str) else tools)}
+        if listed - SAFE_TOOLS:
+            errors.append(f"{d.name}: allowed-tools beyond {sorted(SAFE_TOOLS)}: {sorted(listed - SAFE_TOOLS)}")
     print(f"skill {name}: description {len(desc)} chars, SKILL.md {lines} lines, keys {sorted(fm)}")
+
+
+def check_plugin_folder(errors: list[str]) -> None:
+    text_bytes = 0
+    files = [p for p in PLUGIN.rglob("*") if p.is_file()]
+    for p in files:
+        rel = p.relative_to(PLUGIN).as_posix()
+        if not (rel in FIXED_FILES or (rel.startswith("skills/") and p.suffix == ".md")):
+            errors.append(f"plugin folder: file not allowed for submission: {rel}")
+        if p.suffix != ".png":
+            text_bytes += p.stat().st_size
+            try:
+                p.read_bytes().decode("utf-8")
+            except UnicodeDecodeError:
+                errors.append(f"plugin folder: not UTF-8: {rel}")
+    if text_bytes >= 500 * 1024:
+        errors.append(f"plugin folder: non-image files are {text_bytes} bytes (limit 500 KiB)")
+    print(f"plugin folder: {len(files)} files, non-image {text_bytes} bytes")
+
+
+def check_readmes(errors: list[str]) -> None:
+    root = (ROOT / "README.md").read_text(encoding="utf-8")
+    dev, lic = root.index("## Development"), root.index("## Licence")
+    if (PLUGIN / "README.md").read_text(encoding="utf-8") != root[:dev] + root[lic:]:
+        errors.append("plugins/greenai-guide/README.md does not match README.md (top part plus Licence)")
 
 
 def check_style(errors: list[str]) -> None:
@@ -76,6 +113,8 @@ def check_style(errors: list[str]) -> None:
             continue
         for i, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
             low = line.lower()
+            if PIPE_TO_SHELL.search(line):
+                errors.append(f"{p.relative_to(ROOT)}:{i}: download-and-execute pattern")
             for w in BANNED:
                 if w in low:
                     errors.append(f"{p.relative_to(ROOT)}:{i}: banned {w!r}")
@@ -91,11 +130,13 @@ def check_style(errors: list[str]) -> None:
 
 def main() -> int:
     errors: list[str] = []
-    skills = sorted(d for d in (ROOT / "skills").iterdir() if d.is_dir())
+    skills = sorted(d for d in (PLUGIN / "skills").iterdir() if d.is_dir())
     if not skills:
         errors.append("no skills found")
     for d in skills:
         check_skill(d, errors)
+    check_plugin_folder(errors)
+    check_readmes(errors)
     check_style(errors)
     print(f"files style-checked: {len(TEXT_FILES)}")
     for e in errors:

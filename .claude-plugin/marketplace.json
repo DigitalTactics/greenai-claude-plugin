@@ -7,12 +7,17 @@
   },
   "plugins": [
     {
-      "name": "greenai",
-      "source": "./",
-      "version": "1.1.0",
+      "name": "greenai-guide",
+      "source": "./plugins/greenai-guide",
+      "version": "1.2.0",
       "description": "Green AI practice from greenai.guide: right-size AI, write energy-efficient AI code, measure and report AI energy honestly, buy AI with green criteria, and review a project's AI use.",
       "category": "development",
-      "tags": ["green-ai", "sustainability", "energy", "mcp"]
+      "tags": [
+        "green-ai",
+        "sustainability",
+        "energy",
+        "mcp"
+      ]
     }
   ]
 }

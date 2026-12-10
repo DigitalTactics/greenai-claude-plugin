@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the MCP server in .mcp.json: initialize, list the expected tools, and call each tool once."""
+"""Check the MCP server declared in the plugin manifest (mcpServers): initialize, list the expected tools, and call each tool once."""
 import json
 import sys
 import urllib.request
@@ -23,7 +23,7 @@ def rpc(url: str, method: str, params: dict | None = None, rid: int = 1) -> dict
 
 
 def main() -> int:
-    servers = json.loads((ROOT / ".mcp.json").read_text())["mcpServers"]
+    servers = json.loads((ROOT / "plugins/greenai-guide/.claude-plugin/plugin.json").read_text())["mcpServers"]
     fails = 0
     for name, cfg in servers.items():
         url = cfg["url"]

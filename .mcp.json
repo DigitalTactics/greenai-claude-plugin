@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "greenai-guide": {
-      "type": "http",
-      "url": "https://greenai.guide/mcp"
-    }
-  }
-}

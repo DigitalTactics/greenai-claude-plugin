@@ -1,4 +1,4 @@
-# greenai: green AI practice for Claude Code and Claude
+# greenai-guide: green AI practice for Claude Code and Claude
 
 Skills, a review command and an MCP server that bring [greenai.guide](https://greenai.guide/)'s green AI practice into
 Claude. They help you get the same or better result from AI with fewer model calls, fewer tokens and smaller models,
@@ -29,22 +29,25 @@ In a Claude Code session:
 
 ```text
 /plugin marketplace add DigitalTactics/greenai-claude-plugin
-/plugin install greenai@greenai-guide
+/plugin install greenai-guide@greenai-guide
 ```
 
 Or from your shell:
 
 ```bash
 claude plugin marketplace add DigitalTactics/greenai-claude-plugin
-claude plugin install greenai@greenai-guide
+claude plugin install greenai-guide@greenai-guide
 ```
 
 Restart Claude Code after installing. The skills load when a request matches them (for example "which model should
-I use for this?" or "how much energy does this feature use?"); you can also call them as `/greenai:right-size-ai` and
-so on. Run the review with `/green-ai-review` (or `/greenai:green-ai-review`), optionally followed by a path or a
+I use for this?" or "how much energy does this feature use?"); you can also call them as `/greenai-guide:right-size-ai` and
+so on. Run the review with `/green-ai-review` (or `/greenai-guide:green-ai-review`), optionally followed by a path or a
 focus such as `agents`.
 
-To try it without installing, clone this repository and run `claude --plugin-dir ./greenai-claude-plugin`.
+To try it without installing, clone this repository and run `claude --plugin-dir ./greenai-claude-plugin/plugins/greenai-guide`.
+
+If you installed version 1.1.0 or earlier, when the plugin was called `greenai`, uninstall it
+(`/plugin uninstall greenai@greenai-guide`), update the marketplace and install `greenai-guide`.
 
 ## Use the skills in Claude.ai or Claude Desktop
 
@@ -92,17 +95,23 @@ skills point to the relevant chapters under "Further reading for leaders".
 
 ## Development
 
+The plugin itself is in [plugins/greenai-guide](plugins/greenai-guide/): only its manifest and icon, the skills as
+Markdown, a README and the licence, as Anthropic's plugin directory asks. Submit that folder to the directory. The
+checks, evals and build scripts stay at the top of the repository.
+
 ```bash
-python3 scripts/lint.py          # Agent Skills spec and house style
+python3 scripts/lint.py          # Agent Skills spec, house style and the directory's file rules
 python3 scripts/check_links.py   # every URL returns 200
 python3 scripts/check_figures.py # every figure appears on the greenai.guide page linked beside it
 python3 scripts/check_mcp.py     # the MCP server connects and each tool returns data
-claude plugin validate .         # manifests, skills and marketplace
-claude plugin eval . --trust-plugin --runs 1   # triggering and review evals (uses model calls)
+claude plugin validate plugins/greenai-guide --strict   # the plugin manifest and skills
+claude plugin validate . --strict                       # the marketplace
+bash scripts/run_evals.sh        # triggering, review and MCP evals, 3 runs each (uses model calls)
 python3 scripts/build_dist.py    # dist/<skill>.zip for Claude.ai
 ```
 
-The scripts need Python 3.10 or later and PyYAML.
+The scripts need Python 3.10 or later and PyYAML. `plugins/greenai-guide/README.md` is the top of this README up to
+"Development", plus the licence section; `scripts/lint.py` checks that the two match.
 
 ## Licence
 

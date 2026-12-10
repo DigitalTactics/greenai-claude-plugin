@@ -36,7 +36,7 @@ def main() -> int:
     for old in DIST.glob("*.zip"):
         old.unlink()
     built = 0
-    for d in sorted(p for p in (ROOT / "skills").iterdir() if p.is_dir() and p.name not in CLAUDE_CODE_ONLY):
+    for d in sorted(p for p in (ROOT / "plugins" / "greenai-guide" / "skills").iterdir() if p.is_dir() and p.name not in CLAUDE_CODE_ONLY):
         out = DIST / f"{d.name}.zip"
         with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
             for f in sorted(p for p in d.rglob("*") if p.is_file()):

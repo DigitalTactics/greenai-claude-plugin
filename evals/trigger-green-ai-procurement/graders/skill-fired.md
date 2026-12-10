@@ -1,5 +1,5 @@
 ---
 type: tool_used
 tool: Skill
-input_match: '"skill"\s*:\s*"(?:greenai:)?green-ai-procurement"'
+input_match: '"skill"\s*:\s*"(?:greenai-guide:)?green-ai-procurement"'
 ---

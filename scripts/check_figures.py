@@ -12,8 +12,8 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-FILES = sorted([*ROOT.glob("skills/*/SKILL.md"), *ROOT.glob("skills/*/references/*.md"),
-                *ROOT.glob("commands/*.md")])
+PLUGIN = ROOT / "plugins" / "greenai-guide"
+FILES = sorted([*PLUGIN.glob("skills/*/SKILL.md"), *PLUGIN.glob("skills/*/references/*.md")])
 # README.md is not checked: its numbers are versions, licence names and the Claude.ai upload limit, not green AI figures.
 LINK = re.compile(r"https://greenai\.guide/[^\s)\]>\"'#]*")
 NUM = re.compile(r"(?<![\w.])(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)(?![\w])")

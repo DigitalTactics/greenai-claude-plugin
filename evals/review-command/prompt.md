@@ -1,1 +1,1 @@
-/greenai:green-ai-review
+/greenai-guide:green-ai-review
