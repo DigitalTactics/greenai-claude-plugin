@@ -2,6 +2,11 @@
 
 All notable changes to this plugin are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.3.5 (2026-12-11)
+
+- The skills name the site greenai.guide (the plugin directory's check accepts the name; still no web addresses in the
+  skills). The Claude.ai zips link it.
+
 ## 1.3.4 (2026-12-11)
 
 - The Claude.ai skill zips link every page and book the skills cite (and Green AI Guide itself), so they work without

@@ -28,7 +28,8 @@ TLDS = "com|org|net|io|ai|guide|uk|dev|app|gov|edu|eu|info|co|us|me|tech|cloud|l
 
 ADDRESS = [
     ("web address", re.compile(r"https?://|\bwww\.", re.I)),
-    ("bare domain", re.compile(r"\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:" + TLDS + r")\b(?!\.\w)", re.I)),
+    # The site's own name, greenai.guide, passed the directory check on 2026-12-11; other bare domains are flagged.
+    ("bare domain", re.compile(r"\b(?!greenai\.guide\b)[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:" + TLDS + r")\b(?!\.\w)", re.I)),
     ("email address", re.compile(r"\b[\w.+-]+@[\w-]+\.[\w.-]+\b")),
 ]
 INSTALL = [
@@ -49,7 +50,7 @@ EVERYWHERE = [
     ("link that is not plain [text](target)", re.compile(
         r"\]\[[^\]]*\]|^\s*\[[^\]]+\]:\s|<https?://|<a\s|\]\([^)]*\s[^)]*\)", re.I | re.M)),
 ]
-DOTTED = re.compile(r"\b[A-Za-z0-9_]+\.[A-Za-z][A-Za-z0-9_]*")
+DOTTED = re.compile(r"(?!greenai\.guide\b)\b[A-Za-z0-9_]+\.[A-Za-z][A-Za-z0-9_]*")
 LINK_TARGET = re.compile(r"\]\([^)]*\)")
 INSTALL += [("install or download family word", re.compile(
     r"\b(?:fetch\w*|packages|package manager|runners?|workflows?|endpoints?|https?|binar(?:y|ies)|docker|urls?|"
