@@ -96,7 +96,8 @@ Apply what fits; see [techniques](references/techniques.md) for how, when and th
 
 - [ ] **Routing or cascade:** small model first, escalate on a failed check or low confidence; routing lives in
       the system, not in a drop-down for users. Log escalation rates.
-- [ ] **Response cache** for identical requests, with an expiry that fits how fast answers go stale.
+- [ ] **Response cache** for identical requests (system-built, templated prompts; rarely free-text chat), with an
+  expiry that fits how fast answers go stale.
 - [ ] **Semantic cache** only after testing that near-matches do not return wrong answers.
 - [ ] **Prompt caching:** stable instructions and documents first, the changing question last; no timestamps or
       user names at the top.

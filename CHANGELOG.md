@@ -2,6 +2,12 @@
 
 All notable changes to this plugin are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.3.7 (2026-12-13)
+
+- Caching advice says what an exact response cache is good for: it only hits identical requests, so it pays off for
+  prompts the system builds from templates and rarely for free-text chat (energy-efficient-ai-code, right-size-ai),
+  in step with the Green AI Guide's design-patterns and orchestration chapters.
+
 ## 1.3.6 (2026-12-11)
 
 - Back to "Green AI Guide" in the skills: the plugin directory's policy check treats greenai.guide as a bare domain and

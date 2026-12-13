@@ -41,7 +41,8 @@ dearer ones (*A catalogue of green AI design patterns*,
 - **Run on intent, not on event.** Generate when a user asks, debounce interactive triggers, generate shared
   content once rather than per viewer.
 - **Caches.** Exact cache keyed on the normalised request plus everything that changes the answer (model, prompt
-  version, retrieved document versions, user permissions), with a TTL. Semantic cache only with a tuned threshold
+  version, retrieved document versions, user permissions), with a TTL. It only hits identical requests, so it pays
+  off for prompts the system builds from templates, rarely for free-text chat. Semantic cache only with a tuned threshold
   and logged hits. Cache only answers that passed their gates.
 - **Smallest model that passes.** Router or cascade, small to large, each tier with an output cap and a cheap gate
   (schema, tests, required fields). Escalate on gate failure; never retry the same tier blindly. Reasoning modes
