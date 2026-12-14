@@ -27,8 +27,8 @@ Stable, cheap signals first:
 | CPU package energy (RAPL) | Joules used by the processor package | Bare-metal Linux you control | Good, but whole-socket |
 | GPU energy (NVML energy counter) | Joules used by the GPU board | NVIDIA GPUs you control | Good on long runs |
 
-- **Tokens per task are the primary signal for AI features.** Input tokens are deterministic, so a change in count
-  is a change in your code. Output tokens and call counts vary when the model samples: measure them on a fixed
+- **Tokens per task are the primary signal for AI features.** Input tokens are deterministic for a fixed prompt and
+  model, so a change in count is a change in your code. Output tokens and call counts vary when the model samples: measure them on a fixed
   evaluation set and compare medians. Count calls as well as tokens, because loops and retries hide in totals.
 - **Token counting keeps it cheap.** Calling a live model on every pull request costs energy and money: keep the
   set small, or count input tokens with the provider's token-counting call and run full calls on a schedule.

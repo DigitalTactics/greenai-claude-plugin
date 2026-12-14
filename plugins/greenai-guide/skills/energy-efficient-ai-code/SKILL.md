@@ -143,7 +143,7 @@ Use these when the code runs the model itself:
 
 ## CI energy tests
 
-Add a token and call budget per representative task on any CI machine (tokens are deterministic for a fixed prompt);
+Add a token and call budget per representative task on any CI machine (input tokens are deterministic for a fixed prompt and model);
 add CPU time everywhere and hardware counters (RAPL, NVML) only on a dedicated CI machine you control. Compare base and
 head in the same job, interleaved and repeated, with a tolerance band and a statistical test; read budgets from the
 target branch so a pull request cannot loosen its own gate. Read [CI energy tests](references/ci-energy-tests.md).
@@ -160,7 +160,7 @@ total beside it, and alert on it like latency. Read [observability](references/o
 Use only where they help a decision, with the link:
 
 - Energy rises with tokens: Epoch AI estimated in early 2025 that a typical ChatGPT query on GPT-4o uses about
-  0.3 Wh, rising to about 2.5 Wh with a 10,000-token input; Epoch calls these estimates relatively pessimistic
+  0.3 Wh, rising to about 2.5 Wh with a 10,000-token input; Epoch's author says he erred on the side of pessimism in every assumption
   (*A catalogue of green AI design patterns*).
 - Agents multiply work: Anthropic reported its agents typically used about four times the tokens of chat
   interactions, and multi-agent systems about fifteen times

@@ -2,6 +2,11 @@
 
 All notable changes to this plugin are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.3.8 (2026-12-14)
+
+- Fact-check corrections in step with the Green AI Guide: input tokens (not output) are deterministic for a fixed
+  prompt and model; Epoch's pessimism stated in its author's own terms.
+
 ## 1.3.7 (2026-12-13)
 
 - Caching advice says what an exact response cache is good for: it only hits identical requests, so it pays off for
