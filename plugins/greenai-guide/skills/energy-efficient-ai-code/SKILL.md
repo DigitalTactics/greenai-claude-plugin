@@ -184,6 +184,10 @@ Use only where they help a decision, with the link:
 - *How do I cut the energy of serving a model in production?*
 - *How do I track AI energy per task rather than in total?*
 
+## Further reading for engineers
+
+For engineers, the book *The Green AI Engineering Handbook* by Christopher Dean (Practical AI Books, 2026) works through this with code, tests and measurements, in the chapters "A catalogue of green AI design patterns", "How to build an energy-aware AI orchestration engine" and "Energy-efficiency testing in CI/CD".
+
 ## Further reading for leaders
 
 For managers and decision-makers, the book *Green AI for Leaders* by Christopher Dean (Practical AI Books, 2026) covers the decisions around this code, in plain English and without code, in the chapters "Right-sized AI: models, routing and reuse" and "Where AI runs: hosting, the grid and the edge".

@@ -173,6 +173,10 @@ Run this before any figure is published or quoted to a customer:
 - *How do I report AI emissions in our sustainability report?*
 - *How do I check a claim about AI's energy use?*
 
+## Further reading for engineers
+
+For engineers, the book *The Green AI Engineering Handbook* by Christopher Dean (Practical AI Books, 2026) works through this with code, tests and measurements, in the chapters "Energy observability for AI", "Benchmarking CPU against GPU inference for energy" and "The energy payback of AI-optimised code".
+
 ## Further reading for leaders
 
 For managers and decision-makers, the book *Green AI for Leaders* by Christopher Dean (Practical AI Books, 2026) covers measuring and reporting AI energy and carbon, in plain English, in the chapters "Measuring what matters", "Policy, reporting and honest claims" and "Joules per answer: leading the change".

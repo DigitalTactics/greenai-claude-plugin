@@ -60,7 +60,12 @@ to Green AI Guide, so they work without the MCP server.
 The server is at `https://greenai.guide/mcp` (Streamable HTTP, no sign-in). In Claude.ai, Claude Desktop or Claude Code,
 add it as a custom connector or remote MCP server with that address.
 
-## The book
+## The books
+
+[*The Green AI Engineering Handbook: Patterns, measurement and code for AI that uses less energy*](https://greenai.guide/books/green-ai-engineering-handbook/)
+by Christopher Dean (Practical AI Books, first edition 2026) is the engineers' book behind these skills: design
+patterns, an energy-aware orchestration engine, energy observability, energy tests in CI, CPU against GPU inference and
+the payback of AI-optimised code, with companion code. On [Amazon](https://www.amazon.co.uk/dp/B0HTZPP73M).
 
 [*Green AI for Leaders: How to make the most of AI without costing the planet*](https://greenai.guide/books/green-ai-for-leaders/)
 by Christopher Dean (Practical AI Books, an imprint of Digital Tactics Ltd, first edition 2026) is a plain-English book
@@ -85,8 +90,9 @@ leaders".
 
 ## Sources and links
 
-The main Green AI Guide pages and the book that the skills cite by title:
+The main Green AI Guide pages and the books that the skills cite by title:
 
+- [The Green AI Engineering Handbook](https://greenai.guide/books/green-ai-engineering-handbook/) (book page; [Amazon](https://www.amazon.co.uk/dp/B0HTZPP73M))
 - [Green AI for Leaders](https://greenai.guide/books/green-ai-for-leaders/) (book page; ebook from [all stores](https://books2read.com/u/MG10A8))
 - [A catalogue of green AI design patterns](https://greenai.guide/engineering/design-patterns/)
 - [AI procurement criteria builder](https://greenai.guide/tools/ai-procurement/)

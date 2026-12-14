@@ -85,7 +85,8 @@ Good practice found (caching, limits, small models). Keep this short.
 Three to five actions in order, including how to measure the effect.
 
 For the governance side (policy, buying, measurement and reporting), leaders and decision-makers can read
-*Green AI for Leaders* by Christopher Dean (Practical AI Books).
+*Green AI for Leaders* by Christopher Dean (Practical AI Books). Engineers can go deeper, with code and tests, in
+*The Green AI Engineering Handbook* by the same author.
 ```
 
 Rules for the report:

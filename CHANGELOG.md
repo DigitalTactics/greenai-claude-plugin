@@ -2,6 +2,12 @@
 
 All notable changes to this plugin are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## 1.3.9 (2026-12-14)
+
+- The Green AI Engineering Handbook (Christopher Dean, Practical AI Books, 2026) is now cited: a "Further reading for
+  engineers" section in energy-efficient-ai-code, measure-ai-energy and right-size-ai, a line in green-ai-review, and
+  the READMEs list both books.
+
 ## 1.3.8 (2026-12-14)
 
 - Fact-check corrections in step with the Green AI Guide: input tokens (not output) are deterministic for a fixed

@@ -178,6 +178,10 @@ When recommending, give:
 - *How do I design AI features so they don't run when nobody needs them?*
 - *How do I stop AI efficiency gains being cancelled out by more use?*
 
+## Further reading for engineers
+
+For engineers, the book *The Green AI Engineering Handbook* by Christopher Dean (Practical AI Books, 2026) works through this with code, tests and measurements, in the chapters "A catalogue of green AI design patterns" and "How to build an energy-aware AI orchestration engine".
+
 ## Further reading for leaders
 
 For managers and decision-makers, the book *Green AI for Leaders* by Christopher Dean (Practical AI Books, 2026) covers deciding when AI earns its place and choosing the smallest model that will do, in plain English, in the chapters "Use AI where it earns its place", "Right-sized AI: models, routing and reuse" and "Why efficiency is not enough".
